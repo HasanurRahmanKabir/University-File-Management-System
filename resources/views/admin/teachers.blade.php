@@ -136,6 +136,7 @@
                                 data-id="{{ $teacher->id }}"
                                 data-name="{{ $teacher->name }}"
                                 data-email="{{ $teacher->email }}"
+                                data-contact="{{ $teacher->contact_number }}"
                                 data-department="{{ $teacher->department_id }}"
                                 data-designation="{{ $teacher->designation }}"
                                 data-active="{{ $teacher->is_active ? 1 : 0 }}"
@@ -207,22 +208,27 @@
         </div>
         <div class="form-grid">
             <div class="form-group">
+                <label class="form-label">Contact Number</label>
+                <input type="tel" name="contact_number" class="form-input phone-validate" placeholder="e.g. +880 1XXX-XXXXXX" pattern="[+]?[0-9\s\-\(\)]{7,20}" maxlength="20" title="Only digits, +, -, (), and spaces are allowed (7-20 characters)">
+                <small class="text-danger phone-error-msg" style="display:none; font-size:0.78rem; margin-top:4px;"></small>
+            </div>
+            <div class="form-group">
                 <label class="form-label">Set Password <span class="text-danger">*</span></label>
                 <div style="position: relative;">
                     <input type="password" name="password" class="form-input" placeholder="Create secure password" required minlength="8" style="padding-right: 40px;">
                     <i class="fas fa-eye toggle-pwd" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); cursor: pointer; color: var(--text-muted);"></i>
                 </div>
             </div>
-            <div class="form-group">
-                <label class="form-label">Account Status</label>
-                <div class="custom-switch-container" style="margin-top: 8px;">
-                    <label class="custom-switch">
-                        <input type="hidden" name="is_active" value="0">
-                        <input type="checkbox" name="is_active" value="1" checked>
-                        <span class="switch-slider"></span>
-                    </label>
-                    <span class="switch-label text-muted small fw-bold">Active</span>
-                </div>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Account Status</label>
+            <div class="custom-switch-container" style="margin-top: 8px;">
+                <label class="custom-switch">
+                    <input type="hidden" name="is_active" value="0">
+                    <input type="checkbox" name="is_active" value="1" checked>
+                    <span class="switch-slider"></span>
+                </label>
+                <span class="switch-label text-muted small fw-bold">Active</span>
             </div>
         </div>
         <div class="form-divider"><i class="fas fa-book-open"></i> Offer Courses</div>
@@ -279,22 +285,27 @@
         </div>
         <div class="form-grid">
             <div class="form-group">
+                <label class="form-label">Contact Number</label>
+                <input type="tel" name="contact_number" id="edit_contact_number" class="form-input phone-validate" placeholder="e.g. +880 1XXX-XXXXXX" pattern="[+]?[0-9\s\-\(\)]{7,20}" maxlength="20" title="Only digits, +, -, (), and spaces are allowed (7-20 characters)">
+                <small class="text-danger phone-error-msg" style="display:none; font-size:0.78rem; margin-top:4px;"></small>
+            </div>
+            <div class="form-group">
                 <label class="form-label">New Password</label>
                 <div style="position: relative;">
                     <input type="password" name="password" class="form-input" placeholder="Leave blank if no change" minlength="8" style="padding-right: 40px;">
                     <i class="fas fa-eye toggle-pwd" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); cursor: pointer; color: var(--text-muted);"></i>
                 </div>
             </div>
-            <div class="form-group">
-                <label class="form-label">Account Status</label>
-                <div class="custom-switch-container" style="margin-top: 8px;">
-                    <label class="custom-switch">
-                        <input type="hidden" name="is_active" value="0">
-                        <input type="checkbox" name="is_active" id="edit_is_active" value="1">
-                        <span class="switch-slider"></span>
-                    </label>
-                    <span class="switch-label text-muted small fw-bold">Active</span>
-                </div>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Account Status</label>
+            <div class="custom-switch-container" style="margin-top: 8px;">
+                <label class="custom-switch">
+                    <input type="hidden" name="is_active" value="0">
+                    <input type="checkbox" name="is_active" id="edit_is_active" value="1">
+                    <span class="switch-slider"></span>
+                </label>
+                <span class="switch-label text-muted small fw-bold">Active</span>
             </div>
         </div>
         <div class="form-divider"><i class="fas fa-book-open"></i> Offer Courses</div>
@@ -651,6 +662,7 @@
                 const id = this.getAttribute('data-id');
                 document.getElementById('edit_name').value = this.getAttribute('data-name');
                 document.getElementById('edit_email').value = this.getAttribute('data-email');
+                document.getElementById('edit_contact_number').value = this.getAttribute('data-contact') || '';
                 const deptId = this.getAttribute('data-department');
                 if (window.editDeptSelect) {
                     window.editDeptSelect.setValue(deptId);
@@ -776,6 +788,23 @@
         document.getElementById('edit_remove_btn').style.display = 'none';
         document.getElementById('remove_image_hidden').value = "1";
     }
+
+    document.querySelectorAll('.phone-validate').forEach(function(input) {
+        let timer;
+        input.addEventListener('input', function() {
+            const cleaned = this.value.replace(/[^0-9+\-\s()]/g, '');
+            if (this.value !== cleaned) {
+                this.value = cleaned;
+                const err = this.parentElement.querySelector('.phone-error-msg');
+                if (err) {
+                    err.innerHTML = '<i class="fas fa-exclamation-circle me-1"></i> Only digits, +, -, (), and spaces are allowed.';
+                    err.style.display = 'block';
+                    clearTimeout(timer);
+                    timer = setTimeout(function() { err.style.display = 'none'; }, 5000);
+                }
+            }
+        });
+    });
 </script>
 @endpush
 

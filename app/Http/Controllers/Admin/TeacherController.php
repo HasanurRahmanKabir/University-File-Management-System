@@ -65,6 +65,7 @@ class TeacherController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users',
+            'contact_number' => 'nullable|string|max:20',
             'password' => ['required', Password::defaults()],
             'department_id' => 'nullable|exists:departments,id',
             'designation' => 'nullable|string|max:100',
@@ -97,6 +98,7 @@ class TeacherController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users,email,' . $teacher->id,
+            'contact_number' => 'nullable|string|max:20',
             'department_id' => 'nullable|exists:departments,id',
             'designation' => 'nullable|string|max:100',
             'is_active' => 'required|boolean',
