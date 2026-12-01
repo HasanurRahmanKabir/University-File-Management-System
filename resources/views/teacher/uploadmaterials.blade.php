@@ -1114,6 +1114,26 @@
         });
         @endif
     });
+    document.querySelectorAll('input[type="file"]').forEach(function(input) {
+        input.addEventListener('change', function(e) {
+            const file = this.files && this.files[0];
+            if (!file) return;
+            const allowed = ['pdf','doc','docx','ppt','pptx','xls','xlsx','csv','zip','rar','7z','jpg','jpeg','png','gif','webp','txt'];
+            const ext = file.name.split('.').pop().toLowerCase();
+            const maxMB = 50;
+            if (!allowed.includes(ext)) {
+                this.value = '';
+                e.stopImmediatePropagation();
+                Swal.fire({ icon: 'error', title: 'Invalid File Type', text: 'Allowed formats: ' + allowed.join(', ').toUpperCase(), confirmButtonColor: '#ef4444' });
+                return;
+            }
+            if (file.size > maxMB * 1024 * 1024) {
+                this.value = '';
+                e.stopImmediatePropagation();
+                Swal.fire({ icon: 'error', title: 'File Too Large', text: 'Maximum allowed file size is ' + maxMB + ' MB.', confirmButtonColor: '#ef4444' });
+            }
+        }, true);
+    });
 </script>
 @endpush
 
