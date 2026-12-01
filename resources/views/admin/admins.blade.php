@@ -182,7 +182,7 @@
         <div class="form-group"><label class="form-label">Role <span class="text-danger">*</span></label><select name="role" class="form-select" required><option value="admin">Admin</option><option value="super_admin">Super Admin</option></select></div>
         <div class="form-group"><label class="form-label">Full Name <span class="text-danger">*</span></label><input type="text" name="name" class="form-input" placeholder="Enter admin name" required></div>
         <div class="form-group"><label class="form-label">Email Address <span class="text-danger">*</span></label><input type="email" name="email" class="form-input" placeholder="admin@system.com" required></div>
-        <div class="form-group"><label class="form-label">Contact Number</label><input type="text" name="contact_number" class="form-input" placeholder="+880 1XXX-XXXXXX"></div>
+        <div class="form-group"><label class="form-label">Contact Number</label><input type="tel" name="contact_number" class="form-input phone-validate" placeholder="+880 1XXX-XXXXXX" pattern="[+]?[0-9\s\-\(\)]{7,20}" maxlength="20" title="Only digits, +, -, (), and spaces are allowed (7-20 characters)"><small class="text-danger phone-error-msg" style="display:none; font-size:0.78rem; margin-top:4px;"></small></div>
         <div class="form-group">
             <label class="form-label">Create Password <span class="text-danger">*</span></label>
             <div style="position: relative;">
@@ -212,7 +212,7 @@
         <div class="form-group"><label class="form-label">Role <span class="text-danger">*</span></label><select name="role" id="edit_role" class="form-select" required><option value="admin">Admin</option><option value="super_admin">Super Admin</option></select></div>
         <div class="form-group"><label class="form-label">Full Name <span class="text-danger">*</span></label><input type="text" name="name" id="edit_name" class="form-input" required></div>
         <div class="form-group"><label class="form-label">Email <span class="text-danger">*</span></label><input type="email" name="email" id="edit_email" class="form-input" required></div>
-        <div class="form-group"><label class="form-label">Contact</label><input type="text" name="contact_number" id="edit_contact" class="form-input"></div>
+        <div class="form-group"><label class="form-label">Contact</label><input type="tel" name="contact_number" id="edit_contact" class="form-input phone-validate" placeholder="+880 1XXX-XXXXXX" pattern="[+]?[0-9\s\-\(\)]{7,20}" maxlength="20" title="Only digits, +, -, (), and spaces are allowed (7-20 characters)"><small class="text-danger phone-error-msg" style="display:none; font-size:0.78rem; margin-top:4px;"></small></div>
         <div class="form-group">
             <label class="form-label">New Password</label>
             <div style="position: relative;">
@@ -318,6 +318,23 @@
             customClass: { popup: 'premium-toast' }
         });
 
+
+        document.querySelectorAll('.phone-validate').forEach(function(input) {
+            let timer;
+            input.addEventListener('input', function() {
+                const cleaned = this.value.replace(/[^0-9+\-\s()]/g, '');
+                if (this.value !== cleaned) {
+                    this.value = cleaned;
+                    const err = this.parentElement.querySelector('.phone-error-msg');
+                    if (err) {
+                        err.innerHTML = '<i class="fas fa-exclamation-circle me-1"></i> Only digits, +, -, (), and spaces are allowed.';
+                        err.style.display = 'block';
+                        clearTimeout(timer);
+                        timer = setTimeout(function() { err.style.display = 'none'; }, 5000);
+                    }
+                }
+            });
+        });
 
     });
 </script>
