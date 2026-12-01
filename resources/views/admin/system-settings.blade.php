@@ -391,6 +391,27 @@
         placeholder.style.display = 'block';
         previewImg.src = '';
     }
+    document.querySelectorAll('input[type="file"]').forEach(function(input) {
+        input.addEventListener('change', function(e) {
+            const file = this.files && this.files[0];
+            if (!file) return;
+            const isFavicon = (this.name || '').toLowerCase().includes('favicon');
+            const allowed = isFavicon ? ['ico','png','svg','jpg','jpeg','webp'] : ['png','jpg','jpeg','webp','svg'];
+            const maxMB = isFavicon ? 1 : 2;
+            const ext = file.name.split('.').pop().toLowerCase();
+            if (!allowed.includes(ext)) {
+                this.value = '';
+                e.stopImmediatePropagation();
+                Swal.fire({ icon: 'error', title: 'Invalid File Format', text: 'Allowed formats: ' + allowed.join(', ').toUpperCase(), confirmButtonColor: '#ef4444' });
+                return;
+            }
+            if (file.size > maxMB * 1024 * 1024) {
+                this.value = '';
+                e.stopImmediatePropagation();
+                Swal.fire({ icon: 'error', title: 'File Too Large', text: 'Maximum allowed size is ' + maxMB + ' MB.', confirmButtonColor: '#ef4444' });
+            }
+        }, true);
+    });
 </script>
 @endpush
 

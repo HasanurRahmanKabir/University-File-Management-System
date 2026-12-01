@@ -863,6 +863,26 @@
             }
         });
     });
+    document.querySelectorAll('input[type="file"]').forEach(function(input) {
+        input.addEventListener('change', function(e) {
+            const file = this.files && this.files[0];
+            if (!file) return;
+            const allowed = ['jpg','jpeg','png','webp'];
+            const ext = file.name.split('.').pop().toLowerCase();
+            const maxMB = 2;
+            if (!allowed.includes(ext)) {
+                this.value = '';
+                e.stopImmediatePropagation();
+                Swal.fire({ icon: 'error', title: 'Invalid Image Format', text: 'Only JPG, JPEG, PNG, and WEBP images are allowed.', confirmButtonColor: '#ef4444' });
+                return;
+            }
+            if (file.size > maxMB * 1024 * 1024) {
+                this.value = '';
+                e.stopImmediatePropagation();
+                Swal.fire({ icon: 'error', title: 'Image Too Large', text: 'Maximum allowed image size is ' + maxMB + ' MB.', confirmButtonColor: '#ef4444' });
+            }
+        }, true);
+    });
 </script>
 @endpush
 
