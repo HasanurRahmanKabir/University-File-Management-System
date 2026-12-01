@@ -179,9 +179,9 @@
 
 @push('modals')
 <div class="modal fade" id="addAdminModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content premium"><div class="modal-head gradient"><h5 class="modal-title"><i class="fas fa-user-plus"></i> Register Admin</h5><button type="button" class="close-btn" data-bs-dismiss="modal"><i class="fas fa-xmark"></i></button></div><div class="modal-body-content"><form action="{{ route('admin.admins.store') }}" method="POST">@csrf
-        <div class="form-group"><label class="form-label">Role</label><select name="role" class="form-select" required><option value="admin">Admin</option><option value="super_admin">Super Admin</option></select></div>
-        <div class="form-group"><label class="form-label">Full Name</label><input type="text" name="name" class="form-input" placeholder="Enter admin name" required></div>
-        <div class="form-group"><label class="form-label">Email Address</label><input type="email" name="email" class="form-input" placeholder="admin@system.com" required></div>
+        <div class="form-group"><label class="form-label">Role <span class="text-danger">*</span></label><select name="role" class="form-select" required><option value="admin">Admin</option><option value="super_admin">Super Admin</option></select></div>
+        <div class="form-group"><label class="form-label">Full Name <span class="text-danger">*</span></label><input type="text" name="name" class="form-input" placeholder="Enter admin name" required></div>
+        <div class="form-group"><label class="form-label">Email Address <span class="text-danger">*</span></label><input type="email" name="email" class="form-input" placeholder="admin@system.com" required></div>
         <div class="form-group"><label class="form-label">Contact Number</label><input type="text" name="contact_number" class="form-input" placeholder="+880 1XXX-XXXXXX"></div>
         <div class="form-group">
             <label class="form-label">Create Password <span class="text-danger">*</span></label>
@@ -209,9 +209,9 @@
 
     <!-- EDIT ADMIN -->
     <div class="modal fade" id="editAdminModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content premium"><div class="modal-head dark-grad"><h5 class="modal-title"><i class="fas fa-pen"></i> Update Admin</h5><button type="button" class="close-btn" data-bs-dismiss="modal"><i class="fas fa-xmark"></i></button></div><div class="modal-body-content"><form id="editAdminForm" action="" method="POST">@csrf @method('PUT')
-        <div class="form-group"><label class="form-label">Role</label><select name="role" id="edit_role" class="form-select" required><option value="admin">Admin</option><option value="super_admin">Super Admin</option></select></div>
-        <div class="form-group"><label class="form-label">Full Name</label><input type="text" name="name" id="edit_name" class="form-input" required></div>
-        <div class="form-group"><label class="form-label">Email</label><input type="email" name="email" id="edit_email" class="form-input" required></div>
+        <div class="form-group"><label class="form-label">Role <span class="text-danger">*</span></label><select name="role" id="edit_role" class="form-select" required><option value="admin">Admin</option><option value="super_admin">Super Admin</option></select></div>
+        <div class="form-group"><label class="form-label">Full Name <span class="text-danger">*</span></label><input type="text" name="name" id="edit_name" class="form-input" required></div>
+        <div class="form-group"><label class="form-label">Email <span class="text-danger">*</span></label><input type="email" name="email" id="edit_email" class="form-input" required></div>
         <div class="form-group"><label class="form-label">Contact</label><input type="text" name="contact_number" id="edit_contact" class="form-input"></div>
         <div class="form-group">
             <label class="form-label">New Password</label>

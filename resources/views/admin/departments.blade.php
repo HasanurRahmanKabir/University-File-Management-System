@@ -165,11 +165,11 @@
                 <form action="{{ route('admin.departments.store') }}" method="POST">
                     @csrf
                     <div class="form-group">
-                        <label class="form-label">Department Name</label>
+                        <label class="form-label">Department Name <span class="text-danger">*</span></label>
                         <input type="text" name="name" class="form-input" placeholder="e.g. Computer Science" required>
                     </div>
                     <div class="form-group">
-                        <label class="form-label">Short Code</label>
+                        <label class="form-label">Short Code <span class="text-danger">*</span></label>
                         <input type="text" name="code" class="form-input" placeholder="e.g. CSE" required>
                     </div>
                     <div class="form-group">
@@ -199,11 +199,11 @@
                     @csrf
                     @method('PUT')
                     <div class="form-group">
-                        <label class="form-label">Department Name</label>
+                        <label class="form-label">Department Name <span class="text-danger">*</span></label>
                         <input type="text" name="name" id="edit_name" class="form-input" required>
                     </div>
                     <div class="form-group">
-                        <label class="form-label">Short Code</label>
+                        <label class="form-label">Short Code <span class="text-danger">*</span></label>
                         <input type="text" name="code" id="edit_code" class="form-input" required>
                     </div>
                     <div class="form-group">

@@ -293,7 +293,7 @@
                         </select>
                     </div>
                     <div class="form-group">
-                        <label class="form-label">Subcategory Name</label>
+                        <label class="form-label">Subcategory Name <span class="text-danger">*</span></label>
                         <input type="text" name="name" class="form-input" placeholder="e.g. English, Sociology" required>
                     </div>
                     <div class="form-group">
@@ -339,7 +339,7 @@
                         </select>
                     </div>
                     <div class="form-group">
-                        <label class="form-label">Subcategory Name</label>
+                        <label class="form-label">Subcategory Name <span class="text-danger">*</span></label>
                         <input type="text" name="name" id="edit_name" class="form-input" required>
                     </div>
                     <div class="form-group">

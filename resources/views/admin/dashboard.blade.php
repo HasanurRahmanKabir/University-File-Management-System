@@ -246,12 +246,12 @@
                         @csrf
                         @method('PUT')
                         <div class="form-group">
-                            <label class="form-label">Full Name</label>
+                            <label class="form-label">Full Name <span class="text-danger">*</span></label>
                             <input type="text" class="form-input" name="name" id="edit_name" required>
                         </div>
                         <div class="form-grid">
                             <div class="form-group">
-                                <label class="form-label">Role Type</label>
+                                <label class="form-label">Role Type <span class="text-danger">*</span></label>
                                 <select class="form-select" name="role" id="edit_role" required>
                                     <option value="student">Student</option>
                                     <option value="teacher">Teacher</option>
@@ -259,7 +259,7 @@
                                 </select>
                             </div>
                             <div class="form-group">
-                                <label class="form-label">ID / Reference</label>
+                                <label class="form-label">ID / Reference <span class="text-danger">*</span></label>
                                 <input type="text" class="form-input" name="reference" id="edit_reference" required>
                             </div>
                         </div>
@@ -285,7 +285,7 @@
                     <form method="POST" action="{{ route('admin.dashboard.store') }}">
                         @csrf
                         <div class="form-group">
-                            <label class="form-label">Classification</label>
+                            <label class="form-label">Classification <span class="text-danger">*</span></label>
                             <select class="form-select" name="classification" required>
                                 <option value="Student">Student</option>
                                 <option value="Teacher">Teacher</option>
@@ -294,11 +294,11 @@
                             </select>
                         </div>
                         <div class="form-group">
-                            <label class="form-label">Full Name / Title</label>
+                            <label class="form-label">Full Name / Title <span class="text-danger">*</span></label>
                             <input type="text" class="form-input" name="name" placeholder="Enter name..." required>
                         </div>
                         <div class="form-group">
-                            <label class="form-label">ID / Email / Course Code</label>
+                            <label class="form-label">ID / Email / Course Code <span class="text-danger">*</span></label>
                             <input type="text" class="form-input" name="id_email" placeholder="Enter ID or Email..." required>
                         </div>
                         <div class="form-actions">

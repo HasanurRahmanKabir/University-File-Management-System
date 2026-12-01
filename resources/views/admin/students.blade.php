@@ -438,17 +438,17 @@
                         </div>
                         <div class="form-grid">
                             <div class="form-group">
-                                <label class="form-label">Full Name</label>
+                                <label class="form-label">Full Name <span class="text-danger">*</span></label>
                                 <input type="text" name="name" id="edit_name" class="form-input" required>
                             </div>
                             <div class="form-group">
-                                <label class="form-label">Student ID</label>
+                                <label class="form-label">Student ID <span class="text-danger">*</span></label>
                                 <input type="text" name="student_id" id="edit_student_id" class="form-input" required>
                             </div>
                         </div>
                         <div class="form-grid">
                             <div class="form-group">
-                                <label class="form-label">Email Address</label>
+                                <label class="form-label">Email Address <span class="text-danger">*</span></label>
                                 <input type="email" name="email" id="edit_email" class="form-input" required>
                             </div>
                             <div class="form-group">
@@ -467,7 +467,7 @@
                                 </select>
                             </div>
                             <div class="form-group">
-                                <label class="form-label">Semester</label>
+                                <label class="form-label">Semester <span class="text-danger">*</span></label>
                                 <select name="semester" id="edit_semester" class="form-select" required placeholder="Select Semester">
                                     <option value="">Select Semester</option>
                                     @foreach($semesters as $sem)
