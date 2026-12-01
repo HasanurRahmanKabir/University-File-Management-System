@@ -96,9 +96,11 @@
                         <label style="display: block; font-size: 0.8rem; color: var(--tx-m); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px;">Contact Number</label>
                         <div style="position: relative;">
                             <i class="fas fa-phone-alt" style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--tx-s);"></i>
-                            <input type="text" name="contact_number" class="form-control" value="{{ old('contact_number', $user->contact_number) }}" placeholder="e.g. +880 1XXX-XXXXXX"
+                            <input type="tel" name="contact_number" class="form-control phone-validate" value="{{ old('contact_number', $user->contact_number) }}" placeholder="e.g. +880 1XXX-XXXXXX"
+                                   pattern="[+]?[0-9\s\-\(\)]{7,20}" maxlength="20" title="Only digits, +, -, (), and spaces are allowed (7-20 characters)"
                                    style="border-radius: var(--r-sm); border: 1px solid var(--bd-lt); padding: 12px 15px 12px 42px; font-size: 0.95rem; color: var(--tx-h); background: #f8fafc; transition: all 0.2s;">
                         </div>
+                        <small class="text-danger phone-error-msg" style="display:none; font-size:0.78rem; margin-top:4px;"></small>
                     </div>
                     <div class="col-md-6">
                         <label style="display: block; font-size: 0.8rem; color: var(--tx-m); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px;">Designation</label>
@@ -285,6 +287,22 @@
                     }
                 }
             });
+        });
+    });
+    document.querySelectorAll('.phone-validate').forEach(function(input) {
+        let timer;
+        input.addEventListener('input', function() {
+            const cleaned = this.value.replace(/[^0-9+\-\s()]/g, '');
+            if (this.value !== cleaned) {
+                this.value = cleaned;
+                const err = this.closest('.col-md-6').querySelector('.phone-error-msg');
+                if (err) {
+                    err.innerHTML = '<i class="fas fa-exclamation-circle me-1"></i> Only digits, +, -, (), and spaces are allowed.';
+                    err.style.display = 'block';
+                    clearTimeout(timer);
+                    timer = setTimeout(function() { err.style.display = 'none'; }, 5000);
+                }
+            }
         });
     });
 </script>
