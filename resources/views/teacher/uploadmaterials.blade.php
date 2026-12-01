@@ -743,11 +743,11 @@
                 </div>
                 <div class="modal-body">
                     <div class="fg">
-                        <label class="flabel">Material Title</label>
+                        <label class="flabel">Material Title <span class="text-danger">*</span></label>
                         <input type="text" class="finput" name="title" id="edit_title" required>
                     </div>
                     <div class="fg">
-                        <label class="flabel">Course</label>
+                        <label class="flabel">Course <span class="text-danger">*</span></label>
                         <select class="finput" name="course_id" id="edit_course_id" required>
                             @foreach($courses as $course)
                             <option value="{{ $course->id }}">{{ $course->course_code }} — {{ $course->title }}</option>
@@ -761,7 +761,7 @@
                         </select>
                     </div>
                     <div class="fg">
-                        <label class="flabel">Privacy</label>
+                        <label class="flabel">Privacy <span class="text-danger">*</span></label>
                         <select class="finput" name="is_active" id="edit_privacy" required>
                         <option value="1">Visible to students</option>
                         <option value="0">Only Me</option>
