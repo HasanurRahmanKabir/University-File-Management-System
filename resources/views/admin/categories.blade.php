@@ -221,11 +221,11 @@
                     </div>
                     <div class="form-group">
                         <label class="form-label">Category Name <span class="text-danger">*</span></label>
-                        <input type="text" name="name" class="form-input" placeholder="e.g. Networking" required>
+                        <input type="text" name="name" class="form-input" placeholder="e.g. Networking" required maxlength="255">
                     </div>
                     <div class="form-group">
                         <label class="form-label">Core Topic Description <span class="text-danger">*</span></label>
-                        <input type="text" name="description" class="form-input" placeholder="e.g. TCP/IP, Routing" required>
+                        <input type="text" name="description" class="form-input" placeholder="e.g. TCP/IP, Routing" required maxlength="500">
                     </div>
                     <div class="form-group">
                         <label class="form-label">Status</label>
@@ -267,11 +267,11 @@
                     </div>
                     <div class="form-group">
                         <label class="form-label">Category Name <span class="text-danger">*</span></label>
-                        <input type="text" name="name" id="edit_name" class="form-input" required>
+                        <input type="text" name="name" id="edit_name" class="form-input" required maxlength="255">
                     </div>
                     <div class="form-group">
                         <label class="form-label">Core Topic Description <span class="text-danger">*</span></label>
-                        <input type="text" name="description" id="edit_description" class="form-input" required>
+                        <input type="text" name="description" id="edit_description" class="form-input" required maxlength="500">
                     </div>
                     <div class="form-group">
                         <label class="form-label">Status</label>

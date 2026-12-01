@@ -243,7 +243,7 @@
                     @csrf
                     <div class="form-group">
                         <label class="form-label">Semester Name <span class="text-danger">*</span></label>
-                        <input type="text" name="name" class="form-input" placeholder="Enter Semester Name" required>
+                        <input type="text" name="name" class="form-input" placeholder="Enter Semester Name" required maxlength="255">
                     </div>
                     <div class="form-group">
                         <label class="form-label">Departments <span class="text-danger">*</span></label>
@@ -307,7 +307,7 @@
                     @method('PUT')
                     <div class="form-group">
                         <label class="form-label">Semester Name <span class="text-danger">*</span></label>
-                        <input type="text" name="name" id="edit_name" class="form-input" placeholder="Enter Semester Name" required>
+                        <input type="text" name="name" id="edit_name" class="form-input" placeholder="Enter Semester Name" required maxlength="255">
                     </div>
                     <div class="form-group">
                         <label class="form-label">Departments <span class="text-danger">*</span></label>

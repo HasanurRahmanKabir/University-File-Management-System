@@ -95,11 +95,11 @@
                 <div class="card-body p-4">
                     <div class="form-group">
                         <label class="form-label">Brand Tagline (Appears under dashboard name in sidebar)</label>
-                        <input type="text" name="brand_tagline" class="form-input" value="{{ $settings['brand_tagline'] ?? '' }}">
+                        <input type="text" name="brand_tagline" class="form-input" value="{{ $settings['brand_tagline'] ?? '' }}" maxlength="255">
                     </div>
                     <div class="form-group mb-0">
                         <label class="form-label">Footer Copyright Text</label>
-                        <input type="text" name="footer_copyright" class="form-input" value="{{ $settings['footer_copyright'] ?? '' }}">
+                        <input type="text" name="footer_copyright" class="form-input" value="{{ $settings['footer_copyright'] ?? '' }}" maxlength="255">
                     </div>
                 </div>
             </div>
@@ -112,11 +112,11 @@
                 <div class="card-body p-4">
                     <div class="form-group">
                         <label class="form-label">System Contact Email Address</label>
-                        <input type="email" name="system_email" class="form-input" value="{{ $settings['system_email'] ?? '' }}">
+                        <input type="email" name="system_email" class="form-input" value="{{ $settings['system_email'] ?? '' }}" maxlength="255">
                     </div>
                     <div class="form-group mb-0">
                         <label class="form-label">Current Academic Session</label>
-                        <input type="text" name="academic_session" class="form-input" value="{{ $settings['academic_session'] ?? '' }}" placeholder="e.g. 2025-2026">
+                        <input type="text" name="academic_session" class="form-input" value="{{ $settings['academic_session'] ?? '' }}" placeholder="e.g. 2025-2026" maxlength="50">
                     </div>
                 </div>
             </div>
@@ -129,11 +129,11 @@
                 <div class="card-body p-4">
                     <div class="form-group">
                         <label class="form-label">Dashboard Name (Appears in Sidebar)</label>
-                        <input type="text" name="admin_dashboard_name" class="form-input" value="{{ $settings['admin_dashboard_name'] ?? '' }}">
+                        <input type="text" name="admin_dashboard_name" class="form-input" value="{{ $settings['admin_dashboard_name'] ?? '' }}" maxlength="255">
                     </div>
                     <div class="form-group">
                         <label class="form-label">Browser Tab Title</label>
-                        <input type="text" name="admin_tab_title" class="form-input" value="{{ $settings['admin_tab_title'] ?? '' }}">
+                        <input type="text" name="admin_tab_title" class="form-input" value="{{ $settings['admin_tab_title'] ?? '' }}" maxlength="255">
                         <small class="text-muted" style="font-size: 0.75rem; margin-top: 4px; display: block;">This text will be displayed in the browser tab for all admin pages.</small>
                     </div>
                     <div class="form-group mb-0">
@@ -181,11 +181,11 @@
                 <div class="card-body p-4">
                     <div class="form-group">
                         <label class="form-label">Dashboard Name (Appears in Sidebar)</label>
-                        <input type="text" name="teacher_dashboard_name" class="form-input" value="{{ $settings['teacher_dashboard_name'] ?? '' }}">
+                        <input type="text" name="teacher_dashboard_name" class="form-input" value="{{ $settings['teacher_dashboard_name'] ?? '' }}" maxlength="255">
                     </div>
                     <div class="form-group">
                         <label class="form-label">Browser Tab Title</label>
-                        <input type="text" name="teacher_tab_title" class="form-input" value="{{ $settings['teacher_tab_title'] ?? '' }}">
+                        <input type="text" name="teacher_tab_title" class="form-input" value="{{ $settings['teacher_tab_title'] ?? '' }}" maxlength="255">
                         <small class="text-muted" style="font-size: 0.75rem; margin-top: 4px; display: block;">This text will be displayed in the browser tab for all teacher pages.</small>
                     </div>
                     <div class="form-group mb-0">
@@ -233,11 +233,11 @@
                 <div class="card-body p-4">
                     <div class="form-group">
                         <label class="form-label">Dashboard Name (Appears in Sidebar)</label>
-                        <input type="text" name="student_dashboard_name" class="form-input" value="{{ $settings['student_dashboard_name'] ?? '' }}">
+                        <input type="text" name="student_dashboard_name" class="form-input" value="{{ $settings['student_dashboard_name'] ?? '' }}" maxlength="255">
                     </div>
                     <div class="form-group">
                         <label class="form-label">Browser Tab Title</label>
-                        <input type="text" name="student_tab_title" class="form-input" value="{{ $settings['student_tab_title'] ?? '' }}">
+                        <input type="text" name="student_tab_title" class="form-input" value="{{ $settings['student_tab_title'] ?? '' }}" maxlength="255">
                         <small class="text-muted" style="font-size: 0.75rem; margin-top: 4px; display: block;">This text will be displayed in the browser tab for all student pages.</small>
                     </div>
                     <div class="form-group mb-0">
@@ -288,20 +288,20 @@
                         <div class="col-lg-6">
                             <div class="form-group">
                                 <label class="form-label">Login Page Title (Main Heading)</label>
-                                <input type="text" name="login_title" class="form-input" value="{{ $settings['login_title'] ?? '' }}" placeholder="e.g. Welcome Back!">
+                                <input type="text" name="login_title" class="form-input" value="{{ $settings['login_title'] ?? '' }}" placeholder="e.g. Welcome Back!" maxlength="255">
                             </div>
                             <div class="form-group">
                                 <label class="form-label">Browser Tab Title</label>
-                                <input type="text" name="login_tab_title" class="form-input" value="{{ $settings['login_tab_title'] ?? '' }}">
+                                <input type="text" name="login_tab_title" class="form-input" value="{{ $settings['login_tab_title'] ?? '' }}" maxlength="255">
                                 <small class="text-muted" style="font-size: 0.75rem; margin-top: 4px; display: block;">This text will appear in the browser tab on the login screen.</small>
                             </div>
                             <div class="form-group mb-lg-0">
                                 <label class="form-label">Login Page Subtitle (Used for SEO Meta Description too)</label>
-                                <input type="text" name="login_subtitle" class="form-input" value="{{ $settings['login_subtitle'] ?? '' }}" placeholder="e.g. Enter your credentials to access the portal">
+                                <input type="text" name="login_subtitle" class="form-input" value="{{ $settings['login_subtitle'] ?? '' }}" placeholder="e.g. Enter your credentials to access the portal" maxlength="255">
                             </div>
                             <div class="form-group mt-3 mb-lg-0">
                                 <label class="form-label">Login Logo Tagline</label>
-                                <input type="text" name="login_logo_tagline" class="form-input" value="{{ $settings['login_logo_tagline'] ?? '' }}" placeholder="e.g. University File Management System">
+                                <input type="text" name="login_logo_tagline" class="form-input" value="{{ $settings['login_logo_tagline'] ?? '' }}" placeholder="e.g. University File Management System" maxlength="255">
                             </div>
                         </div>
                         <div class="col-lg-6">

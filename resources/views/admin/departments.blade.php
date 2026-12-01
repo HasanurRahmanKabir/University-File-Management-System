@@ -166,15 +166,15 @@
                     @csrf
                     <div class="form-group">
                         <label class="form-label">Department Name <span class="text-danger">*</span></label>
-                        <input type="text" name="name" class="form-input" placeholder="e.g. Computer Science" required>
+                        <input type="text" name="name" class="form-input" placeholder="e.g. Computer Science" required maxlength="255">
                     </div>
                     <div class="form-group">
                         <label class="form-label">Short Code <span class="text-danger">*</span></label>
-                        <input type="text" name="code" class="form-input" placeholder="e.g. CSE" required>
+                        <input type="text" name="code" class="form-input" placeholder="e.g. CSE" required maxlength="50">
                     </div>
                     <div class="form-group">
                         <label class="form-label">Faculty</label>
-                        <input type="text" name="faculty" class="form-input" placeholder="e.g. Faculty of Engineering">
+                        <input type="text" name="faculty" class="form-input" placeholder="e.g. Faculty of Engineering" maxlength="255">
                     </div>
                     <div class="form-actions mt-3">
                         <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Cancel</button>
@@ -200,15 +200,15 @@
                     @method('PUT')
                     <div class="form-group">
                         <label class="form-label">Department Name <span class="text-danger">*</span></label>
-                        <input type="text" name="name" id="edit_name" class="form-input" required>
+                        <input type="text" name="name" id="edit_name" class="form-input" required maxlength="255">
                     </div>
                     <div class="form-group">
                         <label class="form-label">Short Code <span class="text-danger">*</span></label>
-                        <input type="text" name="code" id="edit_code" class="form-input" required>
+                        <input type="text" name="code" id="edit_code" class="form-input" required maxlength="50">
                     </div>
                     <div class="form-group">
                         <label class="form-label">Faculty</label>
-                        <input type="text" name="faculty" id="edit_faculty" class="form-input">
+                        <input type="text" name="faculty" id="edit_faculty" class="form-input" maxlength="255">
                     </div>
                     <div class="form-actions mt-3">
                         <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Cancel</button>

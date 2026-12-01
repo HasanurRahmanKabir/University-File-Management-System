@@ -294,11 +294,11 @@
                     </div>
                     <div class="form-group">
                         <label class="form-label">Subcategory Name <span class="text-danger">*</span></label>
-                        <input type="text" name="name" class="form-input" placeholder="e.g. English, Sociology" required>
+                        <input type="text" name="name" class="form-input" placeholder="e.g. English, Sociology" required maxlength="255">
                     </div>
                     <div class="form-group">
                         <label class="form-label">Description (Optional)</label>
-                        <input type="text" name="description" class="form-input" placeholder="e.g. Minor or Allied subject">
+                        <input type="text" name="description" class="form-input" placeholder="e.g. Minor or Allied subject" maxlength="500">
                     </div>
                     <div class="form-group">
                         <label class="form-label">Status</label>
@@ -340,11 +340,11 @@
                     </div>
                     <div class="form-group">
                         <label class="form-label">Subcategory Name <span class="text-danger">*</span></label>
-                        <input type="text" name="name" id="edit_name" class="form-input" required>
+                        <input type="text" name="name" id="edit_name" class="form-input" required maxlength="255">
                     </div>
                     <div class="form-group">
                         <label class="form-label">Description</label>
-                        <input type="text" name="description" id="edit_description" class="form-input">
+                        <input type="text" name="description" id="edit_description" class="form-input" maxlength="500">
                     </div>
                     <div class="form-group">
                         <label class="form-label">Status</label>

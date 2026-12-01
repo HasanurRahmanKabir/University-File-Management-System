@@ -24,12 +24,12 @@
                         <div class="row g-3 mb-4">
                             <div class="col-12 col-md-6">
                                 <label class="form-label fw-semibold">Full Name <span class="text-danger">*</span></label>
-                                <input type="text" name="name" class="form-control @error('name') is-invalid @enderror" value="{{ old('name', $user->name) }}" required>
+                                <input type="text" name="name" class="form-control @error('name') is-invalid @enderror" value="{{ old('name', $user- maxlength="255">name) }}" required>
                                 @error('name') <div class="invalid-feedback">{{ $message }}</div> @enderror
                             </div>
                             <div class="col-12 col-md-6">
                                 <label class="form-label fw-semibold">Email Address <span class="text-danger">*</span></label>
-                                <input type="email" name="email" class="form-control @error('email') is-invalid @enderror" value="{{ old('email', $user->email) }}" required>
+                                <input type="email" name="email" class="form-control @error('email') is-invalid @enderror" value="{{ old('email', $user- maxlength="255">email) }}" required>
                                 @error('email') <div class="invalid-feedback">{{ $message }}</div> @enderror
                             </div>
                         </div>
@@ -43,7 +43,7 @@
                             <div class="col-12 col-md-6">
                                 <label class="form-label fw-semibold">Current Password</label>
                                 <div class="position-relative w-100 mb-0">
-                                    <input type="password" name="current_password" id="current_password" class="form-control form-input @error('current_password') is-invalid @enderror" placeholder="Current password" style="padding-right: 45px;">
+                                    <input type="password" name="current_password" id="current_password" class="form-control form-input @error('current_password') is-invalid @enderror" placeholder="Current password" style="padding-right: 45px;" minlength="8" maxlength="255">
                                     <button class="btn border-0 text-muted position-absolute d-flex align-items-center justify-content-center" type="button" onclick="togglePassword('current_password', this)" style="right: 0; top: 0; height: 100%; width: 45px !important; background: transparent; box-shadow: none; padding: 0; z-index: 5;">
                                         <i class="fas fa-eye"></i>
                                     </button>
@@ -54,7 +54,7 @@
                             <div class="col-12 col-md-6">
                                 <label class="form-label fw-semibold">New Password</label>
                                 <div class="position-relative w-100 mb-0">
-                                    <input type="password" name="password" id="new_password" class="form-control form-input @error('password') is-invalid @enderror" placeholder="Min 8 chars" style="padding-right: 45px;">
+                                    <input type="password" name="password" id="new_password" class="form-control form-input @error('password') is-invalid @enderror" placeholder="Min 8 chars" style="padding-right: 45px;" minlength="8" maxlength="255">
                                     <button class="btn border-0 text-muted position-absolute d-flex align-items-center justify-content-center" type="button" onclick="togglePassword('new_password', this)" style="right: 0; top: 0; height: 100%; width: 45px !important; background: transparent; box-shadow: none; padding: 0; z-index: 5;">
                                         <i class="fas fa-eye"></i>
                                     </button>
@@ -64,7 +64,7 @@
                             <div class="col-12 col-md-6">
                                 <label class="form-label fw-semibold">Confirm New Password</label>
                                 <div class="position-relative w-100 mb-0">
-                                    <input type="password" name="password_confirmation" id="password_confirmation" class="form-control form-input" placeholder="Confirm password" style="padding-right: 45px;">
+                                    <input type="password" name="password_confirmation" id="password_confirmation" class="form-control form-input" placeholder="Confirm password" style="padding-right: 45px;" minlength="8" maxlength="255">
                                     <button class="btn border-0 text-muted position-absolute d-flex align-items-center justify-content-center" type="button" onclick="togglePassword('password_confirmation', this)" style="right: 0; top: 0; height: 100%; width: 45px !important; background: transparent; box-shadow: none; padding: 0; z-index: 5;">
                                         <i class="fas fa-eye"></i>
                                     </button>

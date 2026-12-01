@@ -247,7 +247,7 @@
                         @method('PUT')
                         <div class="form-group">
                             <label class="form-label">Full Name <span class="text-danger">*</span></label>
-                            <input type="text" class="form-input" name="name" id="edit_name" required>
+                            <input type="text" class="form-input" name="name" id="edit_name" required maxlength="255">
                         </div>
                         <div class="form-grid">
                             <div class="form-group">
@@ -260,7 +260,7 @@
                             </div>
                             <div class="form-group">
                                 <label class="form-label">ID / Reference <span class="text-danger">*</span></label>
-                                <input type="text" class="form-input" name="reference" id="edit_reference" required>
+                                <input type="text" class="form-input" name="reference" id="edit_reference" required maxlength="255">
                             </div>
                         </div>
                         <div class="form-actions">
@@ -295,11 +295,11 @@
                         </div>
                         <div class="form-group">
                             <label class="form-label">Full Name / Title <span class="text-danger">*</span></label>
-                            <input type="text" class="form-input" name="name" placeholder="Enter name..." required>
+                            <input type="text" class="form-input" name="name" placeholder="Enter name..." required maxlength="255">
                         </div>
                         <div class="form-group">
                             <label class="form-label">ID / Email / Course Code <span class="text-danger">*</span></label>
-                            <input type="text" class="form-input" name="id_email" placeholder="Enter ID or Email..." required>
+                            <input type="text" class="form-input" name="id_email" placeholder="Enter ID or Email..." required maxlength="255">
                         </div>
                         <div class="form-actions">
                             <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Cancel</button>

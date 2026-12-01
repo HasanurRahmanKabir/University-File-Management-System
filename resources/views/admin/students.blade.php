@@ -346,11 +346,11 @@
                             </div>
                         </div>
                         <div class="form-grid">
-                            <div class="form-group"><label class="form-label">Student Name <span class="text-danger">*</span></label><input type="text" name="name" class="form-input" placeholder="Enter full name" required></div>
-                            <div class="form-group"><label class="form-label">Student ID <span class="text-danger">*</span></label><input type="text" name="student_id" class="form-input" placeholder="e.g. UG02-45-19-021" required></div>
+                            <div class="form-group"><label class="form-label">Student Name <span class="text-danger">*</span></label><input type="text" name="name" class="form-input" placeholder="Enter full name" required maxlength="255"></div>
+                            <div class="form-group"><label class="form-label">Student ID <span class="text-danger">*</span></label><input type="text" name="student_id" class="form-input" placeholder="e.g. UG02-45-19-021" required maxlength="50"></div>
                         </div>
                         <div class="form-grid">
-                            <div class="form-group"><label class="form-label">Email Address <span class="text-danger">*</span></label><input type="email" name="email" class="form-input" placeholder="student@example.com" required></div>
+                            <div class="form-group"><label class="form-label">Email Address <span class="text-danger">*</span></label><input type="email" name="email" class="form-input" placeholder="student@example.com" required maxlength="255"></div>
                             <div class="form-group"><label class="form-label">Contact Number</label><input type="tel" name="contact_number" class="form-input phone-validate" placeholder="e.g. +880 1XXX-XXXXXX" pattern="[+]?[0-9\s\-\(\)]{7,20}" maxlength="20" title="Only digits, +, -, (), and spaces are allowed (7-20 characters)"><small class="text-danger phone-error-msg" style="display:none; font-size:0.78rem; margin-top:4px;"></small></div>
                         </div>
                         <div class="form-grid">
@@ -375,7 +375,7 @@
                             <div class="form-group">
                                 <label class="form-label">Set Password <span class="text-danger">*</span></label>
                                 <div style="position: relative;">
-                                    <input type="password" id="add_password" name="password" class="form-input" placeholder="Create a secure password" required minlength="8" style="padding-right: 40px;">
+                                    <input type="password" id="add_password" name="password" class="form-input" placeholder="Create a secure password" required minlength="8" style="padding-right: 40px;" maxlength="255">
                                     <i class="fas fa-eye toggle-password" onclick="togglePassword('add_password', this)" style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; color: var(--text-muted); font-size: 0.9rem;"></i>
                                 </div>
                             </div>
@@ -439,17 +439,17 @@
                         <div class="form-grid">
                             <div class="form-group">
                                 <label class="form-label">Full Name <span class="text-danger">*</span></label>
-                                <input type="text" name="name" id="edit_name" class="form-input" required>
+                                <input type="text" name="name" id="edit_name" class="form-input" required maxlength="255">
                             </div>
                             <div class="form-group">
                                 <label class="form-label">Student ID <span class="text-danger">*</span></label>
-                                <input type="text" name="student_id" id="edit_student_id" class="form-input" required>
+                                <input type="text" name="student_id" id="edit_student_id" class="form-input" required maxlength="50">
                             </div>
                         </div>
                         <div class="form-grid">
                             <div class="form-group">
                                 <label class="form-label">Email Address <span class="text-danger">*</span></label>
-                                <input type="email" name="email" id="edit_email" class="form-input" required>
+                                <input type="email" name="email" id="edit_email" class="form-input" required maxlength="255">
                             </div>
                             <div class="form-group">
                                 <label class="form-label">Contact Number</label>
@@ -481,7 +481,7 @@
                             <div class="form-group">
                                 <label class="form-label">Update Password</label>
                                 <div style="position: relative;">
-                                    <input type="password" id="edit_password" name="password" class="form-input" placeholder="Leave blank to keep current" style="padding-right: 40px;">
+                                    <input type="password" id="edit_password" name="password" class="form-input" placeholder="Leave blank to keep current" style="padding-right: 40px;" minlength="8" maxlength="255">
                                     <i class="fas fa-eye toggle-password" onclick="togglePassword('edit_password', this)" style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; color: var(--text-muted); font-size: 0.9rem;"></i>
                                 </div>
                             </div>

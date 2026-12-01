@@ -180,13 +180,13 @@
 @push('modals')
 <div class="modal fade" id="addAdminModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content premium"><div class="modal-head gradient"><h5 class="modal-title"><i class="fas fa-user-plus"></i> Register Admin</h5><button type="button" class="close-btn" data-bs-dismiss="modal"><i class="fas fa-xmark"></i></button></div><div class="modal-body-content"><form action="{{ route('admin.admins.store') }}" method="POST">@csrf
         <div class="form-group"><label class="form-label">Role <span class="text-danger">*</span></label><select name="role" class="form-select" required><option value="admin">Admin</option><option value="super_admin">Super Admin</option></select></div>
-        <div class="form-group"><label class="form-label">Full Name <span class="text-danger">*</span></label><input type="text" name="name" class="form-input" placeholder="Enter admin name" required></div>
-        <div class="form-group"><label class="form-label">Email Address <span class="text-danger">*</span></label><input type="email" name="email" class="form-input" placeholder="admin@system.com" required></div>
+        <div class="form-group"><label class="form-label">Full Name <span class="text-danger">*</span></label><input type="text" name="name" class="form-input" placeholder="Enter admin name" required maxlength="255"></div>
+        <div class="form-group"><label class="form-label">Email Address <span class="text-danger">*</span></label><input type="email" name="email" class="form-input" placeholder="admin@system.com" required maxlength="255"></div>
         <div class="form-group"><label class="form-label">Contact Number</label><input type="tel" name="contact_number" class="form-input phone-validate" placeholder="+880 1XXX-XXXXXX" pattern="[+]?[0-9\s\-\(\)]{7,20}" maxlength="20" title="Only digits, +, -, (), and spaces are allowed (7-20 characters)"><small class="text-danger phone-error-msg" style="display:none; font-size:0.78rem; margin-top:4px;"></small></div>
         <div class="form-group">
             <label class="form-label">Create Password <span class="text-danger">*</span></label>
             <div style="position: relative;">
-                <input type="password" name="password" class="form-input" placeholder="Set a secure password" required minlength="8" style="padding-right: 40px;">
+                <input type="password" name="password" class="form-input" placeholder="Set a secure password" required minlength="8" style="padding-right: 40px;" maxlength="255">
                 <i class="fas fa-eye toggle-pwd" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); cursor: pointer; color: var(--text-muted);"></i>
             </div>
         </div>
@@ -210,13 +210,13 @@
     <!-- EDIT ADMIN -->
     <div class="modal fade" id="editAdminModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content premium"><div class="modal-head dark-grad"><h5 class="modal-title"><i class="fas fa-pen"></i> Update Admin</h5><button type="button" class="close-btn" data-bs-dismiss="modal"><i class="fas fa-xmark"></i></button></div><div class="modal-body-content"><form id="editAdminForm" action="" method="POST">@csrf @method('PUT')
         <div class="form-group"><label class="form-label">Role <span class="text-danger">*</span></label><select name="role" id="edit_role" class="form-select" required><option value="admin">Admin</option><option value="super_admin">Super Admin</option></select></div>
-        <div class="form-group"><label class="form-label">Full Name <span class="text-danger">*</span></label><input type="text" name="name" id="edit_name" class="form-input" required></div>
-        <div class="form-group"><label class="form-label">Email <span class="text-danger">*</span></label><input type="email" name="email" id="edit_email" class="form-input" required></div>
+        <div class="form-group"><label class="form-label">Full Name <span class="text-danger">*</span></label><input type="text" name="name" id="edit_name" class="form-input" required maxlength="255"></div>
+        <div class="form-group"><label class="form-label">Email <span class="text-danger">*</span></label><input type="email" name="email" id="edit_email" class="form-input" required maxlength="255"></div>
         <div class="form-group"><label class="form-label">Contact</label><input type="tel" name="contact_number" id="edit_contact" class="form-input phone-validate" placeholder="+880 1XXX-XXXXXX" pattern="[+]?[0-9\s\-\(\)]{7,20}" maxlength="20" title="Only digits, +, -, (), and spaces are allowed (7-20 characters)"><small class="text-danger phone-error-msg" style="display:none; font-size:0.78rem; margin-top:4px;"></small></div>
         <div class="form-group">
             <label class="form-label">New Password</label>
             <div style="position: relative;">
-                <input type="password" name="password" class="form-input" placeholder="Leave blank to keep current" minlength="8" style="padding-right: 40px;">
+                <input type="password" name="password" class="form-input" placeholder="Leave blank to keep current" minlength="8" style="padding-right: 40px;" maxlength="255">
                 <i class="fas fa-eye toggle-pwd" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); cursor: pointer; color: var(--text-muted);"></i>
             </div>
         </div>

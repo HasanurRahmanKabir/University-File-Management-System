@@ -223,10 +223,10 @@
 <div class="modal fade" id="addCourseModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content premium"><div class="modal-head gradient"><h5 class="modal-title"><i class="fas fa-plus-circle"></i> Register Course</h5><button type="button" class="close-btn" data-bs-dismiss="modal"><i class="fas fa-xmark"></i></button></div><div class="modal-body-content">
     <form action="{{ route('admin.courses.store') }}" method="POST">
         @csrf
-        <div class="form-group"><label class="form-label">Course Code <span class="text-danger">*</span></label><input type="text" name="course_code" class="form-input" placeholder="e.g. CSE-201" required></div>
-        <div class="form-group"><label class="form-label">Course Credit</label><input type="text" name="credit" class="form-input" placeholder="e.g. 3.0 or 3 Credits"></div>
-        <div class="form-group"><label class="form-label">Course Title <span class="text-danger">*</span></label><input type="text" name="title" class="form-input" placeholder="e.g. Object Oriented Programming" required></div>
-        <div class="form-group"><label class="form-label">Course Subtitle</label><input type="text" name="subtitle" class="form-input" placeholder="e.g. Theory + Lab"></div>
+        <div class="form-group"><label class="form-label">Course Code <span class="text-danger">*</span></label><input type="text" name="course_code" class="form-input" placeholder="e.g. CSE-201" required maxlength="50"></div>
+        <div class="form-group"><label class="form-label">Course Credit</label><input type="text" name="credit" class="form-input" placeholder="e.g. 3.0 or 3 Credits" maxlength="50"></div>
+        <div class="form-group"><label class="form-label">Course Title <span class="text-danger">*</span></label><input type="text" name="title" class="form-input" placeholder="e.g. Object Oriented Programming" required maxlength="255"></div>
+        <div class="form-group"><label class="form-label">Course Subtitle</label><input type="text" name="subtitle" class="form-input" placeholder="e.g. Theory + Lab" maxlength="500"></div>
         <div class="form-group"><label class="form-label">Status</label>
             <div class="custom-switch-container" style="margin-top: 8px;">
                 <label class="custom-switch">
@@ -287,10 +287,10 @@
     <form id="editCourseForm" action="" method="POST">
         @csrf
         @method('PUT')
-        <div class="form-group"><label class="form-label">Course Code <span class="text-danger">*</span></label><input type="text" name="course_code" id="edit_code" class="form-input" required></div>
-        <div class="form-group"><label class="form-label">Course Credit</label><input type="text" name="credit" id="edit_credit" class="form-input"></div>
-        <div class="form-group"><label class="form-label">Course Title <span class="text-danger">*</span></label><input type="text" name="title" id="edit_title" class="form-input" required></div>
-        <div class="form-group"><label class="form-label">Course Subtitle</label><input type="text" name="subtitle" id="edit_subtitle" class="form-input"></div>
+        <div class="form-group"><label class="form-label">Course Code <span class="text-danger">*</span></label><input type="text" name="course_code" id="edit_code" class="form-input" required maxlength="50"></div>
+        <div class="form-group"><label class="form-label">Course Credit</label><input type="text" name="credit" id="edit_credit" class="form-input" maxlength="50"></div>
+        <div class="form-group"><label class="form-label">Course Title <span class="text-danger">*</span></label><input type="text" name="title" id="edit_title" class="form-input" required maxlength="255"></div>
+        <div class="form-group"><label class="form-label">Course Subtitle</label><input type="text" name="subtitle" id="edit_subtitle" class="form-input" maxlength="500"></div>
         <div class="form-group"><label class="form-label">Status</label>
             <div class="custom-switch-container" style="margin-top: 8px;">
                 <label class="custom-switch">

@@ -1097,7 +1097,7 @@
                     </div>
                     <div class="form-group">
                         <label class="form-label">Material Title <span class="text-danger">*</span></label>
-                        <input type="text" name="title" class="form-input" placeholder="e.g. Lecture 01 â€” Introduction" required>
+                        <input type="text" name="title" class="form-input" placeholder="e.g. Lecture 01 â€” Introduction" required maxlength="255">
                     </div>
                     <div class="form-group">
                         <label class="form-label">Choose File <span class="text-danger">*</span></label>
@@ -1237,7 +1237,7 @@
                     </div>
                     <div class="form-group">
                         <label class="form-label">Title <span class="text-danger">*</span></label>
-                        <input type="text" name="title" id="edit_title" class="form-input" required>
+                        <input type="text" name="title" id="edit_title" class="form-input" required maxlength="255">
                     </div>
                     <div class="form-group">
                         <label class="form-label">Replace File</label>
