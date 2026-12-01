@@ -80,7 +80,7 @@
                         <label style="display: block; font-size: 0.8rem; color: var(--tx-m); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px;">Full Name <span style="color:var(--danger)">*</span></label>
                         <div style="position: relative;">
                             <i class="fas fa-user" style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--tx-s);"></i>
-                            <input type="text" name="name" class="form-control" value="{{ old('name', $user->name) }}" required 
+                            <input type="text" name="name" class="form-control" value="{{ old('name', $user->name) }}" maxlength="255" required 
                                    style="border-radius: var(--r-sm); border: 1px solid var(--bd-lt); padding: 12px 15px 12px 42px; font-size: 0.95rem; color: var(--tx-h); background: #f8fafc; transition: all 0.2s;">
                         </div>
                     </div>
@@ -88,7 +88,7 @@
                         <label style="display: block; font-size: 0.8rem; color: var(--tx-m); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px;">Email Address <span style="color:var(--danger)">*</span></label>
                         <div style="position: relative;">
                             <i class="fas fa-envelope" style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--tx-s);"></i>
-                            <input type="email" name="email" class="form-control" value="{{ old('email', $user->email) }}" required 
+                            <input type="email" name="email" class="form-control" value="{{ old('email', $user->email) }}" maxlength="255" required 
                                    style="border-radius: var(--r-sm); border: 1px solid var(--bd-lt); padding: 12px 15px 12px 42px; font-size: 0.95rem; color: var(--tx-h); background: #f8fafc; transition: all 0.2s;">
                         </div>
                     </div>
@@ -126,7 +126,7 @@
                         <div style="position: relative;">
                             <i class="fas fa-lock" style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--tx-s);"></i>
                             <input type="password" name="current_password" class="form-control" placeholder="Enter current password to make changes" 
-                                   style="border-radius: var(--r-sm); border: 1px solid var(--bd-lt); padding: 12px 45px 12px 42px; font-size: 0.95rem; color: var(--tx-h); background: #f8fafc; transition: all 0.2s;">
+                                   style="border-radius: var(--r-sm); border: 1px solid var(--bd-lt); padding: 12px 45px 12px 42px; font-size: 0.95rem; color: var(--tx-h); background: #f8fafc; transition: all 0.2s;" minlength="8" maxlength="255">
                             <i class="fas fa-eye toggle-password" style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; color: var(--tx-m); padding: 5px; z-index: 10;"></i>
                         </div>
                         <small style="color: var(--tx-s); font-size: 0.75rem; margin-top: 6px; display: block;"><i class="fas fa-info-circle"></i> Leave blank if you don't want to change your password.</small>
@@ -136,7 +136,7 @@
                         <div style="position: relative;">
                             <i class="fas fa-key" style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--tx-s);"></i>
                             <input type="password" name="password" class="form-control" placeholder="Enter new password" 
-                                   style="border-radius: var(--r-sm); border: 1px solid var(--bd-lt); padding: 12px 45px 12px 42px; font-size: 0.95rem; color: var(--tx-h); background: #f8fafc; transition: all 0.2s;">
+                                   style="border-radius: var(--r-sm); border: 1px solid var(--bd-lt); padding: 12px 45px 12px 42px; font-size: 0.95rem; color: var(--tx-h); background: #f8fafc; transition: all 0.2s;" minlength="8" maxlength="255">
                             <i class="fas fa-eye toggle-password" style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; color: var(--tx-m); padding: 5px; z-index: 10;"></i>
                         </div>
                     </div>
@@ -145,7 +145,7 @@
                         <div style="position: relative;">
                             <i class="fas fa-check-double" style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--tx-s);"></i>
                             <input type="password" name="password_confirmation" class="form-control" placeholder="Re-type new password" 
-                                   style="border-radius: var(--r-sm); border: 1px solid var(--bd-lt); padding: 12px 45px 12px 42px; font-size: 0.95rem; color: var(--tx-h); background: #f8fafc; transition: all 0.2s;">
+                                   style="border-radius: var(--r-sm); border: 1px solid var(--bd-lt); padding: 12px 45px 12px 42px; font-size: 0.95rem; color: var(--tx-h); background: #f8fafc; transition: all 0.2s;" minlength="8" maxlength="255">
                             <i class="fas fa-eye toggle-password" style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; color: var(--tx-m); padding: 5px; z-index: 10;"></i>
                         </div>
                     </div>

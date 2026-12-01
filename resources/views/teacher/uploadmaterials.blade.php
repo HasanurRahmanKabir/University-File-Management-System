@@ -600,7 +600,7 @@
                     </div>
                     <div class="fg">
                         <label class="flabel">Material Title <span style="color:var(--danger)">*</span></label>
-                        <input type="text" class="finput" name="title" placeholder="e.g. Lecture 01 — Introduction" required>
+                        <input type="text" class="finput" name="title" placeholder="e.g. Lecture 01 — Introduction" required maxlength="255">
                     </div>
                     <div class="fg">
                         <label class="flabel">File Privacy</label>
@@ -744,7 +744,7 @@
                 <div class="modal-body">
                     <div class="fg">
                         <label class="flabel">Material Title <span class="text-danger">*</span></label>
-                        <input type="text" class="finput" name="title" id="edit_title" required>
+                        <input type="text" class="finput" name="title" id="edit_title" required maxlength="255">
                     </div>
                     <div class="fg">
                         <label class="flabel">Course <span class="text-danger">*</span></label>

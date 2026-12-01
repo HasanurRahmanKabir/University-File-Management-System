@@ -236,19 +236,19 @@
         <div class="row g-3">
             <div class="col-12">
                 <label class="form-label fw-bold text-dark small mb-1">Course Code <span class="text-danger">*</span></label>
-                <input type="text" name="course_code" class="form-control form-control-lg fs-6" placeholder="e.g. CSE-201" required>
+                <input type="text" name="course_code" class="form-control form-control-lg fs-6" placeholder="e.g. CSE-201" required maxlength="50">
             </div>
             <div class="col-12">
                 <label class="form-label fw-bold text-dark small mb-1">Course Credit</label>
-                <input type="text" name="credit" class="form-control form-control-lg fs-6" placeholder="e.g. 3.0 or 3 Credits">
+                <input type="text" name="credit" class="form-control form-control-lg fs-6" placeholder="e.g. 3.0 or 3 Credits" maxlength="50">
             </div>
             <div class="col-12">
                 <label class="form-label fw-bold text-dark small mb-1">Course Title <span class="text-danger">*</span></label>
-                <input type="text" name="title" class="form-control form-control-lg fs-6" placeholder="e.g. Object Oriented Programming" required>
+                <input type="text" name="title" class="form-control form-control-lg fs-6" placeholder="e.g. Object Oriented Programming" required maxlength="255">
             </div>
             <div class="col-12">
                 <label class="form-label fw-bold text-dark small mb-1">Course Subtitle</label>
-                <input type="text" name="subtitle" class="form-control form-control-lg fs-6" placeholder="e.g. Theory + Lab">
+                <input type="text" name="subtitle" class="form-control form-control-lg fs-6" placeholder="e.g. Theory + Lab" maxlength="500">
             </div>
             <div class="col-12">
                 <label class="form-label fw-bold text-dark small mb-1">Semester <span class="text-danger">*</span></label>
@@ -344,19 +344,19 @@
         <div class="row g-3">
             <div class="col-12">
                 <label class="form-label fw-bold text-dark small mb-1">Course Code <span class="text-danger">*</span></label>
-                <input type="text" name="course_code" id="edit_code" class="form-control form-control-lg fs-6" required>
+                <input type="text" name="course_code" id="edit_code" class="form-control form-control-lg fs-6" required maxlength="50">
             </div>
             <div class="col-12">
                 <label class="form-label fw-bold text-dark small mb-1">Course Credit</label>
-                <input type="text" name="credit" id="edit_credit" class="form-control form-control-lg fs-6">
+                <input type="text" name="credit" id="edit_credit" class="form-control form-control-lg fs-6" maxlength="50">
             </div>
             <div class="col-12">
                 <label class="form-label fw-bold text-dark small mb-1">Course Title <span class="text-danger">*</span></label>
-                <input type="text" name="title" id="edit_title" class="form-control form-control-lg fs-6" required>
+                <input type="text" name="title" id="edit_title" class="form-control form-control-lg fs-6" required maxlength="255">
             </div>
             <div class="col-12">
                 <label class="form-label fw-bold text-dark small mb-1">Course Subtitle</label>
-                <input type="text" name="subtitle" id="edit_subtitle" class="form-control form-control-lg fs-6">
+                <input type="text" name="subtitle" id="edit_subtitle" class="form-control form-control-lg fs-6" maxlength="500">
             </div>
             <div class="col-12">
                 <label class="form-label fw-bold text-dark small mb-1">Semester <span class="text-danger">*</span></label>

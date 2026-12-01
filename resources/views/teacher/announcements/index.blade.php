@@ -195,11 +195,11 @@
                         </div>
                         <div class="col-12">
                             <label class="form-label fw-bold text-dark small mb-1">Title <span class="text-danger">*</span></label>
-                            <input type="text" name="title" id="title" class="form-control form-control-lg fs-6" placeholder="e.g. CT 1 on Chapter 3" required>
+                            <input type="text" name="title" id="title" class="form-control form-control-lg fs-6" placeholder="e.g. CT 1 on Chapter 3" required maxlength="255">
                         </div>
                         <div class="col-12">
                             <label class="form-label fw-bold text-dark small mb-1">Topic & Details <span class="text-danger">*</span></label>
-                            <textarea name="topic_details" id="topic_details" class="form-control fs-6" rows="4" placeholder="Write full details here..." required style="resize:vertical;"></textarea>
+                            <textarea name="topic_details" id="topic_details" class="form-control fs-6" rows="4" placeholder="Write full details here..." required style="resize:vertical;" maxlength="255"></textarea>
                         </div>
                         <div class="col-12">
                             <label class="form-label fw-bold text-dark small mb-1">Assignment Deadline</label>
