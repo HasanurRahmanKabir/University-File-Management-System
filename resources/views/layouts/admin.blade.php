@@ -12,6 +12,18 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="{{ asset('css/dashboard.css') }}?v={{ file_exists(public_path('css/dashboard.css')) ? filemtime(public_path('css/dashboard.css')) : '1.0' }}">
     @stack('styles')
+    <script>
+        if (localStorage.getItem('sidebar-collapsed') === 'true' && window.innerWidth > 992) {
+            document.documentElement.classList.add('sidebar-preload-collapsed');
+        }
+    </script>
+    <style>
+        html.sidebar-preload-collapsed .sidebar,
+        html.sidebar-preload-collapsed .sidebar *,
+        html.sidebar-preload-collapsed .main-content {
+            transition: none !important;
+        }
+    </style>
 </head>
 <body>
 
@@ -354,6 +366,7 @@
             if(localStorage.getItem('sidebar-collapsed') === 'true' && window.innerWidth > 992) {
                 sidebar.classList.add('collapsed');
             }
+            requestAnimationFrame(() => document.documentElement.classList.remove('sidebar-preload-collapsed'));
 
             if(desktopToggleBtn) {
                 desktopToggleBtn.onclick = () => {
