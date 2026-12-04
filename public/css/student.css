@@ -378,9 +378,9 @@ button {
 .sb-section-lbl {
     display: block;
     padding: 16px 20px 6px;
-    font-size: .6rem;
+    font-size: .68rem;
     font-weight: 700;
-    color: #555555;
+    color: #a1a1aa;
     letter-spacing: 1.5px;
     text-transform: uppercase;
 }
