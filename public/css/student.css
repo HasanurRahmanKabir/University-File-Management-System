@@ -602,7 +602,7 @@ button {
     max-width: 100%;
     display: flex;
     flex-direction: column;
-    transition: margin-left var(--slow) var(--ease);
+    transition: none;
 }
 
 /* ============================================================
