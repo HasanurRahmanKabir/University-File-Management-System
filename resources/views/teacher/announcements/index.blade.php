@@ -108,6 +108,9 @@
                                     <i class="fas fa-calendar-alt"></i> {{ $ann->exam_date->format('d M Y, h:i A') }}
                                 </div>
                                 @endif
+                                @if(!$ann->deadline && !$ann->exam_date)
+                                    <span class="text-muted">—</span>
+                                @endif
                             </td>
                             <td class="text-end" style="padding: 15px 20px;">
                                 <div class="d-flex align-items-center justify-content-end gap-2">
