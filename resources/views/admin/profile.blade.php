@@ -1,5 +1,7 @@
 @extends('layouts.admin')
 @section('title', 'My Profile')
+@section('page-title', 'My Profile')
+@section('breadcrumb', 'My Profile')
 
 @section('content')
 <div class="container-fluid p-0">
