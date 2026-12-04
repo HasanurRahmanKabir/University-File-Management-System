@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="{{ asset('css/student.css') }}?v={{ file_exists(public_path('css/student.css')) ? filemtime(public_path('css/student.css')) : '1.0' }}">
     @stack('styles')
     <script>
-        if (localStorage.getItem('sidebar-collapsed-student') === 'true' && window.innerWidth > 992) {
+        if (localStorage.getItem('sidebar-collapsed-{{ auth()->id() ?? "guest" }}-{{ auth()->user()->role ?? "student" }}') === 'true' && window.innerWidth > 992) {
             document.documentElement.classList.add('sidebar-preload-collapsed');
         }
     </script>
@@ -76,7 +76,8 @@
         
         if(sidebar) {
             // Restore state for desktop
-            if(localStorage.getItem('sidebar-collapsed-student') === 'true' && window.innerWidth > 992) {
+            const sidebarKey = 'sidebar-collapsed-{{ auth()->id() ?? "guest" }}-{{ auth()->user()->role ?? "student" }}';
+            if(localStorage.getItem(sidebarKey) === 'true' && window.innerWidth > 992) {
                 sidebar.classList.add('collapsed');
             }
             requestAnimationFrame(() => document.documentElement.classList.remove('sidebar-preload-collapsed'));
@@ -93,7 +94,7 @@
                         syncBodyLock();
                     } else {
                         sidebar.classList.toggle('collapsed');
-                        localStorage.setItem('sidebar-collapsed-student', sidebar.classList.contains('collapsed'));
+                        localStorage.setItem(sidebarKey, sidebar.classList.contains('collapsed'));
                     }
                 };
             }
