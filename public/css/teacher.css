@@ -599,7 +599,7 @@ button {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    transition: margin-left var(--slow) var(--ease);
+    transition: none;
 }
 
 /* Topbar */
