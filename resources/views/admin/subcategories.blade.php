@@ -284,8 +284,8 @@
                 <form action="{{ route('admin.subcategories.store') }}" method="POST">
                     @csrf
                     <div class="form-group">
-                        <label class="form-label">Department</label>
-                        <select name="department_id" id="add_department" class="form-select">
+                        <label class="form-label">Department <span class="text-danger">*</span></label>
+                        <select name="department_id" id="add_department" class="form-select" required>
                             <option value="">Choose Department</option>
                             @foreach($departments as $dept)
                                 <option value="{{ $dept->id }}">{{ $dept->name }}</option>
@@ -330,8 +330,8 @@
                     @csrf
                     @method('PUT')
                     <div class="form-group">
-                        <label class="form-label">Department</label>
-                        <select name="department_id" id="edit_department" class="form-select">
+                        <label class="form-label">Department <span class="text-danger">*</span></label>
+                        <select name="department_id" id="edit_department" class="form-select" required>
                             <option value="">Choose Department</option>
                             @foreach($departments as $dept)
                                 <option value="{{ $dept->id }}">{{ $dept->name }}</option>
