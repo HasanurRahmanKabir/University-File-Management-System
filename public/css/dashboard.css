@@ -571,7 +571,7 @@ img { max-width: 100%; }
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    transition: margin-left var(--duration-slow) var(--ease);
+    transition: none;
 }
 
 .content-wrapper {
@@ -2105,6 +2105,11 @@ input:-webkit-autofill:active {
    COLLAPSIBLE SIDEBAR (Desktop)
    ============================================================ */
 @media (min-width: 993px) {
+    .sidebar .nav-link,
+    .sidebar .logout-btn {
+        white-space: nowrap;
+        overflow: hidden;
+    }
     .sidebar.collapsed {
         width: 76px;
     }
