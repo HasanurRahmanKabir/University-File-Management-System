@@ -67,6 +67,16 @@
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script>
+    document.addEventListener('click', function (e) {
+        if (e.target.closest('[data-bs-dismiss="modal"]') && document.activeElement) {
+            document.activeElement.blur();
+        }
+    }, true);
+    document.addEventListener('hide.bs.modal', function (e) {
+        if (document.activeElement && e.target.contains(document.activeElement)) {
+            document.activeElement.blur();
+        }
+    });
     document.addEventListener("DOMContentLoaded", function() {
         // Sidebar toggle logic
         const desktopToggleBtn = document.getElementById('toggleBtn');
