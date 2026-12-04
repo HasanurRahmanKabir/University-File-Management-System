@@ -29,6 +29,11 @@
     align-self: end !important;
     padding: 0 !important;
 }
+.premium-toast:not(:has(.swal2-html-container:not(:empty))) .swal2-title,
+.premium-toast:has(.swal2-html-container[style*="display: none"]) .swal2-title {
+    grid-row: 1 / span 2 !important;
+    align-self: center !important;
+}
 .premium-toast .swal2-html-container {
     grid-column: 2 !important;
     grid-row: 2 !important;
