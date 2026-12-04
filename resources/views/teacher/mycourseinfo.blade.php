@@ -332,7 +332,7 @@
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content" style="border: none; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.15);">
             <div class="modal-header" style="background: linear-gradient(135deg, #1e293b 0%, #334155 100%); color: white; border-top-left-radius: 16px; border-top-right-radius: 16px; padding: 1.25rem 1.5rem; border-bottom: none;">
-                <h5 class="modal-title" id="editCourseModalLabel" style="font-weight: 700; font-size: 1.1rem; margin: 0; display: flex; align-items: center; gap: 8px;">
+                <h5 class="modal-title" id="editCourseModalLabel" style="color: #ffffff !important; font-weight: 700; font-size: 1.1rem; margin: 0; display: flex; align-items: center; gap: 8px;">
                     <i class="fas fa-pen"></i> Edit Course
                 </h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close" style="opacity: 0.9;"></button>
