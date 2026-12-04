@@ -382,9 +382,9 @@ button {
 .sb-lbl {
     display: block;
     padding: 14px 18px 4px;
-    font-size: .58rem;
+    font-size: .68rem;
     font-weight: 700;
-    color: #334155;
+    color: #94a3b8;
     letter-spacing: 1px;
     text-transform: uppercase;
 }
