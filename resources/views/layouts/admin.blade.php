@@ -360,6 +360,17 @@
     @stack('modals')
 
     <script>
+        document.addEventListener('click', function (e) {
+            if (e.target.closest('[data-bs-dismiss="modal"]') && document.activeElement) {
+                document.activeElement.blur();
+            }
+        }, true);
+        document.addEventListener('hide.bs.modal', function (e) {
+            if (document.activeElement && e.target.contains(document.activeElement)) {
+                document.activeElement.blur();
+            }
+        });
+
         // Sidebar toggle logic
         const desktopToggleBtn = document.getElementById('toggleBtn');
         const mobileToggleBtn = document.getElementById('mobileToggleBtn');
