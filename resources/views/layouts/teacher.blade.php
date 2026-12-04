@@ -12,6 +12,18 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="{{ asset('css/teacher.css') }}?v={{ file_exists(public_path('css/teacher.css')) ? filemtime(public_path('css/teacher.css')) : '1.0' }}">
     @stack('styles')
+    <script>
+        if (localStorage.getItem('sidebar-collapsed-teacher') === 'true' && window.innerWidth > 992) {
+            document.documentElement.classList.add('sidebar-preload-collapsed');
+        }
+    </script>
+    <style>
+        html.sidebar-preload-collapsed .sidebar,
+        html.sidebar-preload-collapsed .sidebar *,
+        html.sidebar-preload-collapsed .main-content {
+            transition: none !important;
+        }
+    </style>
 </head>
 <body>
 
@@ -19,6 +31,12 @@
 
 <!-- SIDEBAR -->
 @include('layouts.partials.teacher-sidebar')
+<script>
+    if (document.documentElement.classList.contains('sidebar-preload-collapsed')) {
+        var sb = document.getElementById('sidebar');
+        if (sb) sb.classList.add('collapsed');
+    }
+</script>
 
 <!-- MAIN -->
 <div class="main">
@@ -61,6 +79,7 @@
             if(localStorage.getItem('sidebar-collapsed-teacher') === 'true' && window.innerWidth > 992) {
                 sidebar.classList.add('collapsed');
             }
+            requestAnimationFrame(() => document.documentElement.classList.remove('sidebar-preload-collapsed'));
 
             const syncBodyLock = () => {
                 document.body.classList.toggle('sb-open', sidebar.classList.contains('show'));

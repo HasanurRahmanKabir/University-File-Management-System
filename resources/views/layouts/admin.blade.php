@@ -32,6 +32,11 @@
 
     <!-- ====== SIDEBAR ====== -->
     <div class="sidebar" id="sidebar" style="position: fixed;">
+    <script>
+        if (document.documentElement.classList.contains('sidebar-preload-collapsed')) {
+            document.getElementById('sidebar').classList.add('collapsed');
+        }
+    </script>
         
         <div class="sidebar-brand d-flex align-items-start w-100" style="padding: 20px 15px;">
             <div class="brand-logo" style="{{ isset($globalSettings['admin_logo']) && $globalSettings['admin_logo'] ? 'background: transparent; box-shadow: none;' : '' }}">
