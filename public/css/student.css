@@ -653,10 +653,13 @@ button {
 
 .tb-breadcrumb a {
     color: var(--primary);
+    text-decoration: none !important;
+    transition: color 0.2s ease, opacity 0.2s ease;
 }
 
 .tb-breadcrumb a:hover {
-    text-decoration: underline;
+    text-decoration: none !important;
+    opacity: 0.75;
 }
 
 .tb-breadcrumb span {
