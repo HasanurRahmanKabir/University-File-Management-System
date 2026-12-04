@@ -585,7 +585,7 @@
                     <div class="fg">
                         <label class="flabel">Course <span style="color:var(--danger)">*</span></label>
                         <select class="finput" name="course_id" id="add_course_id" required>
-                            <option value="">— Select Course —</option>
+                            <option value="">Select Course</option>
                             @foreach($courses as $course)
                             <option value="{{ $course->id }}">{{ $course->course_code }} — {{ $course->title }}</option>
                             @endforeach
@@ -617,7 +617,7 @@
                             <div class="upload-z-ico"><i class="fas fa-file-arrow-up"></i></div>
                             <div class="upload-z-txt" id="fileText">Click or drag &amp; drop your file here</div>
                             <div class="upload-z-hint">PDF · DOC/DOCX · PPT/PPTX · XLS · ZIP · images (JPG/PNG/GIF/WEBP) · TXT — Max 20 MB</div>
-                            <input type="file" hidden id="fileIn" name="file" required
+                            <input type="file" hidden id="fileIn" name="file"
                                 accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.csv,.zip,.rar,.7z,.jpg,.jpeg,.png,.gif,.webp,.txt"
                                 onchange="document.getElementById('fileText').innerText = this.files[0] ? this.files[0].name : 'Click or drag & drop your file here'">
                         </div>
@@ -1134,6 +1134,15 @@
             }
         }, true);
     });
+    const fileInEl = document.getElementById('fileIn');
+    if (fileInEl && fileInEl.form) {
+        fileInEl.form.addEventListener('submit', function(e) {
+            if (!fileInEl.files || !fileInEl.files.length) {
+                e.preventDefault();
+                Swal.fire({ icon: 'warning', title: 'File Required', text: 'Please select a file to upload.', confirmButtonColor: '#ef4444' });
+            }
+        });
+    }
 </script>
 @endpush
 
