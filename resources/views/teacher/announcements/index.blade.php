@@ -164,7 +164,7 @@
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content" style="border:none;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,0.15);">
             <div class="modal-header" id="modalHeaderBg" style="background:linear-gradient(135deg,var(--primary,#3b82f6) 0%,#2563eb 100%);color:white;border-top-left-radius:16px;border-top-right-radius:16px;padding:1.25rem 1.5rem;border-bottom:none;">
-                <h5 class="modal-title" id="announcementModalLabel" style="font-weight: 600;font-size:1.1rem;margin:0;display:flex;align-items:center;gap:8px;">
+                <h5 class="modal-title" id="announcementModalLabel" style="color: #ffffff !important; font-weight: 600;font-size:1.1rem;margin:0;display:flex;align-items:center;gap:8px;">
                     <i id="modalHeaderIcon" class="fas fa-plus-circle"></i>
                     <span id="modalTitleText">Add Announcement</span>
                 </h5>
