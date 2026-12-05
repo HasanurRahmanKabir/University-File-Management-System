@@ -77,6 +77,25 @@
             document.activeElement.blur();
         }
     });
+    document.addEventListener('submit', function (e) {
+        const form = e.target;
+        if (!form || form.method.toUpperCase() === 'GET' || e.defaultPrevented) return;
+        if (form.dataset.submitting === 'true') { e.preventDefault(); return; }
+        form.dataset.submitting = 'true';
+        const btn = form.querySelector('button[type="submit"], input[type="submit"]');
+        if (btn && !btn.disabled) {
+            btn.disabled = true;
+            if (btn.tagName === 'BUTTON') {
+                const txt = btn.textContent.trim().toLowerCase();
+                let label = 'Processing...';
+                if (txt.includes('upload')) label = 'Uploading...';
+                else if (txt.includes('update') || txt.includes('edit')) label = 'Updating...';
+                else if (txt.includes('delete') || txt.includes('remove')) label = 'Deleting...';
+                else if (txt.includes('save') || txt.includes('register') || txt.includes('add') || txt.includes('create')) label = 'Saving...';
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i> ' + label;
+            }
+        }
+    });
     document.addEventListener("DOMContentLoaded", function() {
         // Sidebar toggle logic
         const desktopToggleBtn = document.getElementById('toggleBtn');
