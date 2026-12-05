@@ -22,6 +22,7 @@ A modern, role based **University File & Academic Management System** built with
 - [🚀 Deployment Notes (Shared Hosting / InfinityFree)](#-deployment-notes-shared-hosting--infinityfree)
 - [📁 Project Structure](#-project-structure)
 - [🔒 Security & Validation](#-security--validation)
+- [👤 Author](#-author)
 
 ---
 
@@ -166,3 +167,8 @@ A modern, role based **University File & Academic Management System** built with
   - File type & size validation with SweetAlert2 error popups before upload.
   - Global double submit button locking (`Saving...`, `Updating...`, `Uploading...`) to prevent duplicate submissions on slow networks.
 - **Responsive & Accessible UI:** FOUC-free user scoped collapsible sidebars, centered scrollable modals and clean Bootstrap 5 focus handling.
+
+## 👤 Author
+
+**Hasanur Rahman Kabir**
+- GitHub: [@HasanurRahmanKabir](https://github.com/HasanurRahmanKabir)
