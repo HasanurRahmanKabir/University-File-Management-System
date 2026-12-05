@@ -181,13 +181,14 @@
                     } else {
                         if (qaTargetSelector) {
                             document.querySelectorAll(qaTargetSelector).forEach(function(sel) {
+                                const val = (sel.name === 'semester') ? data.name : data.id;
                                 if (sel.tomselect) {
-                                    sel.tomselect.addOption({ value: String(data.id), text: data.name });
-                                    sel.tomselect.setValue(String(data.id));
+                                    sel.tomselect.addOption({ value: String(val), text: data.name });
+                                    sel.tomselect.setValue(String(val));
                                 } else {
-                                    const opt = new Option(data.name, data.id, true, true);
+                                    const opt = new Option(data.name, val, true, true);
                                     sel.add(opt);
-                                    sel.value = data.id;
+                                    sel.value = val;
                                 }
                             });
                         }
