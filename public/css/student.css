@@ -1948,3 +1948,19 @@ button {
     }
 }
 
+
+/* Global Responsive Modal Centering & Viewport Fit */
+.modal-dialog {
+    margin: 1rem auto;
+}
+.modal-content {
+    max-height: calc(100vh - 2rem);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+.modal-body,
+.modal-body-content {
+    overflow-y: auto;
+    flex: 1 1 auto;
+}
