@@ -1964,3 +1964,11 @@ button {
     overflow-y: auto;
     flex: 1 1 auto;
 }
+@media (min-width: 993px) {
+    body:has(.sidebar:not(.collapsed)) .modal {
+        padding-left: 260px;
+    }
+    body:has(.sidebar.collapsed) .modal {
+        padding-left: 76px;
+    }
+}
