@@ -353,7 +353,7 @@
                             <div class="form-group"><label class="form-label">Contact Number</label><input type="tel" name="contact_number" class="form-input phone-validate" placeholder="e.g. +880 1XXX-XXXXXX" pattern="[+]?[0-9\s\-\(\)]{7,20}" maxlength="20" title="Only digits, +, -, (), and spaces are allowed (7-20 characters)"><small class="text-danger phone-error-msg" style="display:none; font-size:0.78rem; margin-top:4px;"></small></div>
                         </div>
                         <div class="form-grid">
-                            <div class="form-group"><label class="form-label">Department</label>
+                            <div class="form-group"><label class="form-label">Department <button type="button" class="quick-add-btn" onclick="openQuickAdd('department', '#add_department_id, #edit_department_id')"><i class="fas fa-plus"></i> Add</button></label>
                                 <select class="form-select" name="department_id" id="add_department_id" placeholder="Select Department">
                                     <option value="">Select Department</option>
                                     @foreach($departments as $dept)
@@ -361,7 +361,7 @@
                                     @endforeach
                                 </select>
                             </div>
-                            <div class="form-group"><label class="form-label">Semester / Term <span class="text-danger">*</span></label>
+                            <div class="form-group"><label class="form-label">Semester / Term <span class="text-danger">*</span> <button type="button" class="quick-add-btn" onclick="openQuickAdd('semester', '#add_semester, #edit_semester')"><i class="fas fa-plus"></i> Add</button></label>
                                 <select class="form-select" name="semester" id="add_semester" required placeholder="Select Semester">
                                     <option value="">Select Semester</option>
                                     @foreach($semesters as $sem)
@@ -392,7 +392,7 @@
                         </div>
                         <div class="form-divider"><i class="fas fa-book-open"></i> Course Enrollment</div>
                         <div class="form-group mb-4">
-                            <label class="form-label text-muted small mb-2">Search & Select Courses (Multiple)</label>
+                            <label class="form-label text-muted small mb-2">Search & Select Courses (Multiple) <button type="button" class="quick-add-btn" onclick="openQuickAdd('course', '#add_courses, #edit_courses')"><i class="fas fa-plus"></i> Add</button></label>
                             <select class="form-select" name="courses[]" id="add_courses" multiple placeholder="Select courses...">
                                 @foreach($courses as $course)
                                     <option value="{{ $course->id }}">{{ $course->course_code }} - {{ $course->title ?? 'Course' }}</option>
@@ -458,7 +458,7 @@
                         </div>
                         <div class="form-grid">
                             <div class="form-group">
-                                <label class="form-label">Department</label>
+                                <label class="form-label">Department <button type="button" class="quick-add-btn" onclick="openQuickAdd('department', '#add_department_id, #edit_department_id')"><i class="fas fa-plus"></i> Add</button></label>
                                 <select class="form-select" name="department_id" id="edit_department_id" placeholder="Select Department">
                                     <option value="">Select Department</option>
                                     @foreach($departments as $dept)
@@ -467,7 +467,7 @@
                                 </select>
                             </div>
                             <div class="form-group">
-                                <label class="form-label">Semester <span class="text-danger">*</span></label>
+                                <label class="form-label">Semester <span class="text-danger">*</span> <button type="button" class="quick-add-btn" onclick="openQuickAdd('semester', '#add_semester, #edit_semester')"><i class="fas fa-plus"></i> Add</button></label>
                                 <select name="semester" id="edit_semester" class="form-select" required placeholder="Select Semester">
                                     <option value="">Select Semester</option>
                                     @foreach($semesters as $sem)
@@ -498,7 +498,7 @@
                         </div>
                         <div class="form-divider"><i class="fas fa-book-open"></i> Course Subscriptions</div>
                         <div class="form-group mb-4">
-                            <label class="form-label text-muted small mb-2">Search & Select Courses (Multiple)</label>
+                            <label class="form-label text-muted small mb-2">Search & Select Courses (Multiple) <button type="button" class="quick-add-btn" onclick="openQuickAdd('course', '#add_courses, #edit_courses')"><i class="fas fa-plus"></i> Add</button></label>
                             <select class="form-select" name="courses[]" id="edit_courses" multiple placeholder="Select courses...">
                                 @foreach($courses as $course)
                                     <option value="{{ $course->id }}">{{ $course->course_code }} - {{ $course->title ?? 'Course' }}</option>

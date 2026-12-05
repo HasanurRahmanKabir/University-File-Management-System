@@ -236,7 +236,7 @@
                 <span class="switch-label text-muted small fw-bold">Active</span>
             </div>
         </div>
-        <div class="form-group"><label class="form-label">Department</label>
+        <div class="form-group"><label class="form-label">Department <button type="button" class="quick-add-btn" onclick="openQuickAdd('department', 'select[name=department_id]')"><i class="fas fa-plus"></i> Add</button></label>
             <select name="department_id" id="add_department" class="form-select">
                 <option value="">Choose Department</option>
                 @foreach($departments as $dept)
@@ -257,7 +257,7 @@
             </div>
         </div>
         <div class="form-group" id="add_category_group" style="display: none;">
-            <label class="form-label">Category</label>
+            <label class="form-label">Category <button type="button" class="quick-add-btn" onclick="openQuickAdd('category', 'select[name=&quot;category_id&quot;]')"><i class="fas fa-plus"></i> Add</button></label>
             <select name="category_id" id="add_category" class="form-select">
                 <option value="">Choose Category</option>
                 @foreach($categories as $cat)
@@ -266,7 +266,7 @@
             </select>
         </div>
         <div class="form-group" id="add_subcategory_group" style="display: none;">
-            <label class="form-label">Subcategory</label>
+            <label class="form-label">Subcategory <button type="button" class="quick-add-btn" onclick="openQuickAdd('subcategory', 'select[name=&quot;subcategory_id&quot;]')"><i class="fas fa-plus"></i> Add</button></label>
             <select name="subcategory_id" id="add_subcategory" class="form-select">
                 <option value="">Choose Subcategory</option>
                 @foreach($subcategories as $subcat)
@@ -300,7 +300,7 @@
                 <span class="switch-label text-muted small fw-bold">Active</span>
             </div>
         </div>
-        <div class="form-group"><label class="form-label">Department</label>
+        <div class="form-group"><label class="form-label">Department <button type="button" class="quick-add-btn" onclick="openQuickAdd('department', 'select[name=department_id]')"><i class="fas fa-plus"></i> Add</button></label>
             <select name="department_id" id="edit_department" class="form-select">
                 <option value="">Choose Department</option>
                 @foreach($departments as $dept)
@@ -321,7 +321,7 @@
             </div>
         </div>
         <div class="form-group" id="edit_category_group" style="display: none;">
-            <label class="form-label">Category</label>
+            <label class="form-label">Category <button type="button" class="quick-add-btn" onclick="openQuickAdd('category', 'select[name=&quot;category_id&quot;]')"><i class="fas fa-plus"></i> Add</button></label>
             <select name="category_id" id="edit_category" class="form-select">
                 <option value="">Choose Category</option>
                 @foreach($categories as $cat)
@@ -330,7 +330,7 @@
             </select>
         </div>
         <div class="form-group" id="edit_subcategory_group" style="display: none;">
-            <label class="form-label">Subcategory</label>
+            <label class="form-label">Subcategory <button type="button" class="quick-add-btn" onclick="openQuickAdd('subcategory', 'select[name=&quot;subcategory_id&quot;]')"><i class="fas fa-plus"></i> Add</button></label>
             <select name="subcategory_id" id="edit_subcategory" class="form-select">
                 <option value="">Choose Subcategory</option>
                 @foreach($subcategories as $subcat)

@@ -96,7 +96,9 @@
             <select name="year_filter" class="form-select m-0" style="width: auto; min-width: 120px; height: 38px;" onchange="this.form.submit()">
                 <option value="">All Years</option>
                 @foreach($years as $yr)
+                    @if($yr)
                     <option value="{{ $yr }}" {{ request('year_filter') == $yr ? 'selected' : '' }}>{{ $yr }}</option>
+                    @endif
                 @endforeach
             </select>
 
@@ -245,7 +247,7 @@
                         <input type="text" name="name" class="form-input" placeholder="Enter Semester Name" required maxlength="255">
                     </div>
                     <div class="form-group">
-                        <label class="form-label">Departments <span class="text-danger">*</span></label>
+                        <label class="form-label">Departments <span class="text-danger">*</span> <button type="button" class="quick-add-btn" onclick="openQuickAdd('department', 'select[name=&quot;department_ids[]&quot;]')"><i class="fas fa-plus"></i> Add</button></label>
                         <select name="department_ids[]" id="add_department" class="form-select" multiple required>
                             <option value="">Select Departments</option>
                             @foreach($departments as $dept)
@@ -309,7 +311,7 @@
                         <input type="text" name="name" id="edit_name" class="form-input" placeholder="Enter Semester Name" required maxlength="255">
                     </div>
                     <div class="form-group">
-                        <label class="form-label">Departments <span class="text-danger">*</span></label>
+                        <label class="form-label">Departments <span class="text-danger">*</span> <button type="button" class="quick-add-btn" onclick="openQuickAdd('department', 'select[name=&quot;department_ids[]&quot;]')"><i class="fas fa-plus"></i> Add</button></label>
                         <select name="department_ids[]" id="edit_department" class="form-select" multiple required>
                             <option value="">Select Departments</option>
                             @foreach($departments as $dept)

@@ -211,7 +211,7 @@
                 <form action="{{ route('admin.categories.store') }}" method="POST">
                     @csrf
                     <div class="form-group">
-                        <label class="form-label">Department</label>
+                        <label class="form-label">Department <button type="button" class="quick-add-btn" onclick="openQuickAdd('department', 'select[name=&quot;department_id&quot;]')"><i class="fas fa-plus"></i> Add</button></label>
                         <select name="department_id" id="add_department" class="form-select">
                             <option value="">Choose Department</option>
                             @foreach($departments as $dept)
@@ -257,7 +257,7 @@
                     @csrf
                     @method('PUT')
                     <div class="form-group">
-                        <label class="form-label">Department</label>
+                        <label class="form-label">Department <button type="button" class="quick-add-btn" onclick="openQuickAdd('department', 'select[name=&quot;department_id&quot;]')"><i class="fas fa-plus"></i> Add</button></label>
                         <select name="department_id" id="edit_department" class="form-select">
                             <option value="">Choose Department</option>
                             @foreach($departments as $dept)

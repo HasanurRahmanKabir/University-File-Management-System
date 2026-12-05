@@ -202,7 +202,7 @@
         </div>
         <div class="form-grid"><div class="form-group"><label class="form-label">Full Name <span class="text-danger">*</span></label><input type="text" name="name" class="form-input" placeholder="Enter full name" required maxlength="255"></div><div class="form-group"><label class="form-label">Email Address <span class="text-danger">*</span></label><input type="email" name="email" class="form-input" placeholder="example@univ.edu" required maxlength="255"></div></div>
         <div class="form-grid">
-            <div class="form-group"><label class="form-label">Department</label><select name="department_id" id="add_department_id" class="form-select" placeholder="Select Department"><option value="">Select Department</option>@foreach($departments as $dept)<option value="{{ $dept->id }}">{{ $dept->name }}</option>@endforeach</select></div>
+            <div class="form-group"><label class="form-label">Department <button type="button" class="quick-add-btn" onclick="openQuickAdd('department', '#add_department_id, #edit_department_id')"><i class="fas fa-plus"></i> Add</button></label><select name="department_id" id="add_department_id" class="form-select" placeholder="Select Department"><option value="">Select Department</option>@foreach($departments as $dept)<option value="{{ $dept->id }}">{{ $dept->name }}</option>@endforeach</select></div>
             <div class="form-group"><label class="form-label">Designation</label><input type="text" name="designation" class="form-input" placeholder="e.g. Senior Lecturer" maxlength="255"></div>
         </div>
         <div class="form-grid">
@@ -233,7 +233,7 @@
         <div class="form-divider"><i class="fas fa-book-open"></i> Offer Courses</div>
         <div class="form-group mb-4 px-3">
             <div class="d-flex flex-wrap align-items-center justify-content-between mb-2 gap-2">
-                <label class="form-label text-muted small mb-0">Search & Select Courses (Multiple)</label>
+                <label class="form-label text-muted small mb-0">Search & Select Courses (Multiple) <button type="button" class="quick-add-btn" onclick="openQuickAdd('course', '#add_courses, #edit_courses')"><i class="fas fa-plus"></i> Add</button></label>
                 <div class="custom-switch-container d-flex align-items-center gap-2">
                     <span class="text-muted small fw-bold">Allow Cross-Department</span>
                     <label class="custom-switch m-0" style="transform: scale(0.85); transform-origin: right;">
@@ -279,7 +279,7 @@
         </div>
         <div class="form-grid"><div class="form-group"><label class="form-label">Full Name <span class="text-danger">*</span></label><input type="text" name="name" id="edit_name" class="form-input" required maxlength="255"></div><div class="form-group"><label class="form-label">Email <span class="text-danger">*</span></label><input type="email" name="email" id="edit_email" class="form-input" required maxlength="255"></div></div>
         <div class="form-grid">
-            <div class="form-group"><label class="form-label">Department</label><select name="department_id" id="edit_department_id" class="form-select" placeholder="Select Department"><option value="">Select Department</option>@foreach($departments as $dept)<option value="{{ $dept->id }}">{{ $dept->name }}</option>@endforeach</select></div>
+            <div class="form-group"><label class="form-label">Department <button type="button" class="quick-add-btn" onclick="openQuickAdd('department', '#add_department_id, #edit_department_id')"><i class="fas fa-plus"></i> Add</button></label><select name="department_id" id="edit_department_id" class="form-select" placeholder="Select Department"><option value="">Select Department</option>@foreach($departments as $dept)<option value="{{ $dept->id }}">{{ $dept->name }}</option>@endforeach</select></div>
             <div class="form-group"><label class="form-label">Designation</label><input type="text" name="designation" id="edit_designation" class="form-input" placeholder="e.g. Professor" maxlength="255"></div>
         </div>
         <div class="form-grid">
@@ -310,7 +310,7 @@
         <div class="form-divider"><i class="fas fa-book-open"></i> Offer Courses</div>
         <div class="form-group mb-4 px-3">
             <div class="d-flex flex-wrap align-items-center justify-content-between mb-2 gap-2">
-                <label class="form-label text-muted small mb-0">Search & Select Courses (Multiple)</label>
+                <label class="form-label text-muted small mb-0">Search & Select Courses (Multiple) <button type="button" class="quick-add-btn" onclick="openQuickAdd('course', '#add_courses, #edit_courses')"><i class="fas fa-plus"></i> Add</button></label>
                 <div class="custom-switch-container d-flex align-items-center gap-2">
                     <span class="text-muted small fw-bold">Allow Cross-Department</span>
                     <label class="custom-switch m-0" style="transform: scale(0.85); transform-origin: right;">

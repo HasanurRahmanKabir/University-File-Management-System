@@ -689,5 +689,6 @@
             });
         });
     </script>
+@include('admin.partials.quick-add-modal')
 </body>
 </html>

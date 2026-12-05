@@ -1068,7 +1068,7 @@
                 <form action="{{ route('admin.course-files.store') }}" method="POST" enctype="multipart/form-data" id="uploadMaterialForm">
                     @csrf
                         <div class="form-group">
-                        <label class="form-label">Course <span class="text-danger">*</span></label>
+                        <label class="form-label">Course <span class="text-danger">*</span> <button type="button" class="quick-add-btn" onclick="openQuickAdd('course', 'select[name=&quot;course_id&quot;]')"><i class="fas fa-plus"></i> Add</button></label>
                             <select name="course_id" id="add_course" class="form-select" required placeholder="Select Course">
                                 <option value="">Select Course</option>
                                 @foreach($courses as $course)
@@ -1145,7 +1145,7 @@
                     @csrf
                     <input type="hidden" name="parent_id" id="modal_create_parent" value="">
                     <div class="form-group">
-                        <label class="form-label">Course <span class="text-danger">*</span></label>
+                        <label class="form-label">Course <span class="text-danger">*</span> <button type="button" class="quick-add-btn" onclick="openQuickAdd('course', 'select[name=&quot;course_id&quot;]')"><i class="fas fa-plus"></i> Add</button></label>
                         <select name="course_id" id="modal_create_course" class="form-select" required placeholder="Select Course">
                             <option value="">Select Course</option>
                             @foreach($courses as $course)
@@ -1209,7 +1209,7 @@
                     @csrf
                     @method('PUT')
                         <div class="form-group">
-                        <label class="form-label">Course <span class="text-danger">*</span></label>
+                        <label class="form-label">Course <span class="text-danger">*</span> <button type="button" class="quick-add-btn" onclick="openQuickAdd('course', 'select[name=&quot;course_id&quot;]')"><i class="fas fa-plus"></i> Add</button></label>
                             <select name="course_id" id="edit_course_id" class="form-select" required placeholder="Select Course">
                                 <option value="">Select Course</option>
                                 @foreach($courses as $course)

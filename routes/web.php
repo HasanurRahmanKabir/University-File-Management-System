@@ -65,6 +65,7 @@ Route::middleware(['web', 'auth', 'is_admin'])->prefix('admin')->name('admin.')-
     Route::get('course-files/{courseMaterial}/preview', [CourseFileController::class, 'preview'])->name('course-files.preview');
     Route::get('course-folders/{folder}/download', [CourseFileController::class, 'downloadFolder'])->name('course-folders.download');
     Route::resource('departments', DepartmentController::class);
+    Route::post('/quick-add', [\App\Http\Controllers\Admin\QuickAddController::class, 'store'])->name('quick-add');
     Route::resource('announcements', App\Http\Controllers\Admin\AnnouncementController::class)->only(['index', 'destroy']);
     // Course Folders (nested + privacy — parity with teacher)
     Route::post('/course-folders', [AdminCourseFolderController::class, 'store'])->name('course-folders.store');
