@@ -109,7 +109,12 @@
                 const emptyOpt = s.querySelector('option[value=""]');
                 const ph = emptyOpt ? emptyOpt.textContent : 'Select...';
                 if (emptyOpt) emptyOpt.remove();
-                new TomSelect(s, { maxOptions: 500, placeholder: ph });
+                const ts = new TomSelect(s, { maxOptions: 500, placeholder: ph });
+                ts.clear(true);
+                if (ts.control_input) {
+                    ts.control_input.placeholder = ph;
+                    ts.control_input.style.cssText = 'min-width: 150px !important; opacity: 1 !important; color: #64748b !important; font-size: 0.9rem !important; display: inline-block !important;';
+                }
             });
         }
 
