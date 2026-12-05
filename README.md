@@ -1,4 +1,4 @@
-# 🎓 University File Management System (UFMS)
+# 🎓 University File Management System
 
 A modern, role based **University File & Academic Management System** built with **Laravel 13**, **Bootstrap 5** and **MySQL / SQLite**. Designed for universities and academic institutions to streamline course material distribution, departmental organization, announcements and multi role administration across **Super Admin**, **Admin**, **Teacher** and **Student** portals.
 
@@ -120,7 +120,7 @@ A modern, role based **University File & Academic Management System** built with
 | `User` | Stores Super Admin, Admin, Teacher and Student accounts with role, department, semester and contact info |
 | `Department` | Academic departments with unique short codes |
 | `Semester` | Academic terms/semesters linked to departments |
-| `Category` & `Subcategory` | Two-level classification for courses and materials |
+| `Category` & `Subcategory` | Two level classification for courses and materials |
 | `Course` | Courses assigned to teachers, semesters, departments and classifications |
 | `CourseFolder` & `CourseMaterial` | Nested folder hierarchy and uploaded lecture/resource files |
 | `Announcement` | Notices, assignment deadlines and exam schedules with optional attachments |
@@ -145,9 +145,9 @@ A modern, role based **University File & Academic Management System** built with
 │   │   │   ├── Admin/        # Super Admin & Admin controllers (including QuickAddController)
 │   │   │   ├── Teacher/      # Teacher portal controllers
 │   │   │   └── Student/      # Student portal controllers
-│   │   └── Middleware/       # Role-based middleware (IsAdmin, IsTeacher, IsStudent)
-│   └── Models/               # Eloquent models (User, Course, CourseMaterial, Department, etc.)
-├── public/css/               # Panel-specific responsive stylesheets (dashboard.css, teacher.css, student.css)
+│   │   └── Middleware/       # Role based middleware (IsAdmin, IsTeacher, IsStudent)
+│   └── Models/               # Eloquent models (User, Course, CourseMaterial, Department etc.)
+├── public/css/               # Panel specific responsive stylesheets (dashboard.css, teacher.css, student.css)
 ├── resources/views/
 │   ├── admin/                # Admin & Super Admin Blade views + partials
 │   ├── teacher/              # Teacher Blade views + partials
