@@ -144,7 +144,7 @@
             btn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i> Saving...';
 
             try {
-                const res = await fetch("{{ route('admin.quick-add') }}", {
+                const res = await fetch("/admin/quick-add", {
                     method: 'POST',
                     headers: { 'Accept': 'application/json', 'X-CSRF-TOKEN': '{{ csrf_token() }}' },
                     body: new FormData(qaForm)

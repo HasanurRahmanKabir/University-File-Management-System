@@ -98,7 +98,7 @@
             btn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i> Saving...';
 
             try {
-                const res = await fetch("{{ route('teacher.quick-add-course') }}", {
+                const res = await fetch("/teacher/quick-add-course", {
                     method: 'POST',
                     headers: { 'Accept': 'application/json', 'X-CSRF-TOKEN': '{{ csrf_token() }}' },
                     body: new FormData(tqaForm)
