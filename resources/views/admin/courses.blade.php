@@ -198,7 +198,6 @@
                                 @if(request('search'))
                                     <h6 class="text-heading fw-bold">No results found for "{{ request('search') }}"</h6>
                                     <p class="text-muted small">We couldn't find any course matching your criteria.</p>
-                                    <a href="{{ route('admin.courses.index') }}" class="btn btn-sm btn-primary mt-3">Clear Search</a>
                                 @else
                                     <h6 class="text-heading fw-bold">No courses found</h6>
                                     <p class="text-muted small">Add your first course to get started.</p>

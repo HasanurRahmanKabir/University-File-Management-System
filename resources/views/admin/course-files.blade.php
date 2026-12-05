@@ -637,7 +637,6 @@
                 @if(request('search') || request('department_id'))
                     <h6 class="text-heading fw-bold">No courses match your filters</h6>
                     <p class="text-muted small">Try a different search or clear filters.</p>
-                    <a href="{{ route('admin.course-files.index') }}" class="btn btn-sm btn-primary mt-2">Clear Filters</a>
                 @else
                     <h6 class="text-heading fw-bold">No active courses yet</h6>
                     <p class="text-muted small">Create a course first, then add materials here.</p>
