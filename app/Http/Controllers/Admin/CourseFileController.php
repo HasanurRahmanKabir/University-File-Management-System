@@ -315,6 +315,9 @@ class CourseFileController extends Controller
             $validated['file_size'] = $request->file('file')->getSize();
         }
 
+        if (empty($validated['uploaded_by'])) {
+            $validated['uploaded_by'] = $courseMaterial->uploaded_by ?? auth()->id();
+        }
         $validated['folder_id'] = $validated['folder_id'] ?? null;
         $courseMaterial->update($validated);
 
