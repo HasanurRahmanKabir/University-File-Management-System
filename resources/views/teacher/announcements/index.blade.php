@@ -179,7 +179,7 @@
                     <input type="hidden" name="_method" id="formMethod" value="POST">
                     <div class="row g-3">
                         <div class="col-12">
-                            <label class="form-label fw-bold text-dark small mb-1">Course <span class="text-danger">*</span></label>
+                            <label class="form-label fw-bold text-dark small mb-1">Course <span class="text-danger">*</span> <button type="button" class="tqa-btn" onclick="openTeacherQuickAddCourse('#course_id')"><i class="fas fa-plus"></i> Add</button></label>
                             <select name="course_id" id="course_id" class="form-select form-select-lg fs-6" required>
                                 <option value="">Select Course</option>
                                 @foreach($courses as $course)

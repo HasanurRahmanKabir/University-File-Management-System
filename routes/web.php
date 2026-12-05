@@ -90,6 +90,17 @@ use App\Http\Controllers\Teacher\ProfileController as TeacherProfileController;
 
 // Teacher Routes
 Route::middleware(['web', 'auth', 'is_teacher'])->prefix('teacher')->name('teacher.')->group(function () {
+    Route::post('/quick-add-course', function (\Illuminate\Http\Request $request) {
+        $validated = $request->validate([
+            'course_code' => 'required|string|max:50|unique:courses,course_code',
+            'title' => 'required|string|max:255',
+            'semester_id' => 'required|exists:semesters,id',
+        ]);
+        $validated['teacher_id'] = auth()->id();
+        $validated['is_active'] = true;
+        $course = \App\Models\Course::create($validated);
+        return response()->json(['id' => $course->id, 'name' => $course->course_code . ' — ' . $course->title, 'message' => 'Course added!']);
+    })->name('quick-add-course');
     Route::get('/dashboard', [TeacherDashboardController::class, 'index'])->name('dashboard');
     Route::resource('courses', TeacherCourseController::class)->except(['create', 'edit']);
     Route::resource('course-materials', TeacherCourseMaterialController::class)->only(['index', 'store', 'update', 'destroy']);

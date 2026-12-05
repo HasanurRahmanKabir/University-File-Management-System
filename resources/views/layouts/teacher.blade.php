@@ -204,5 +204,6 @@
 @stack('modals')
 @stack('scripts')
 
+@include('teacher.partials.quick-add-course-modal')
 </body>
 </html>

@@ -583,7 +583,7 @@
                         <div class="step"><span>3</span> Title &amp; File</div>
                     </div>
                     <div class="fg">
-                        <label class="flabel">Course <span style="color:var(--danger)">*</span></label>
+                        <label class="flabel">Course <span style="color:var(--danger)">*</span> <button type="button" class="tqa-btn" onclick="openTeacherQuickAddCourse('select[name=&quot;course_id&quot;]')"><i class="fas fa-plus"></i> Add</button></label>
                         <select class="finput" name="course_id" id="add_course_id" required>
                             <option value="">Select Course</option>
                             @foreach($courses as $course)
@@ -650,7 +650,7 @@
                     <p style="font-size:0.85rem; color:var(--tx-s); margin:0 0 16px;" id="createFolderHint">Folders belong to one course. You can create nested folders inside another folder.</p>
                     <input type="hidden" name="parent_id" id="modal_create_parent" value="">
                     <div class="fg">
-                        <label class="flabel">Course <span style="color:var(--danger)">*</span></label>
+                        <label class="flabel">Course <span style="color:var(--danger)">*</span> <button type="button" class="tqa-btn" onclick="openTeacherQuickAddCourse('select[name=&quot;course_id&quot;]')"><i class="fas fa-plus"></i> Add</button></label>
                         <select class="finput" name="course_id" id="modal_create_course" required>
                             <option value="">Select Course</option>
                             @foreach($courses as $course)
@@ -747,7 +747,7 @@
                         <input type="text" class="finput" name="title" id="edit_title" required maxlength="255">
                     </div>
                     <div class="fg">
-                        <label class="flabel">Course <span class="text-danger">*</span></label>
+                        <label class="flabel">Course <span class="text-danger">*</span> <button type="button" class="tqa-btn" onclick="openTeacherQuickAddCourse('select[name=&quot;course_id&quot;]')"><i class="fas fa-plus"></i> Add</button></label>
                         <select class="finput" name="course_id" id="edit_course_id" required>
                             @foreach($courses as $course)
                             <option value="{{ $course->id }}">{{ $course->course_code }} — {{ $course->title }}</option>
