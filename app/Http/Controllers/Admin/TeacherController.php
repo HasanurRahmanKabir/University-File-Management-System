@@ -83,7 +83,11 @@ class TeacherController extends Controller
         $validated['role'] = 'teacher';
         $validated['password'] = Hash::make($validated['password']);
 
-        $teacher = User::create($validated);
+        try {
+            $teacher = User::create($validated);
+        } catch (\Illuminate\Database\UniqueConstraintViolationException $e) {
+            return back()->withErrors(['email' => 'This email address is already registered.'])->withInput();
+        }
         
         if ($request->has('courses')) {
             Course::whereIn('id', $request->courses)->update(['teacher_id' => $teacher->id]);
