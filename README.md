@@ -18,6 +18,8 @@ A modern, role-based **University File & Academic Management System** built with
   - [👨‍🎓 Student Panel](#-student-panel)
 - [🛠️ Tech Stack](#️-tech-stack)
 - [⚙️ Local Installation & Setup](#️-local-installation--setup)
+- [🗄️ Database Models Overview](#️-database-models-overview)
+- [🚀 Deployment Notes (Shared Hosting / InfinityFree)](#-deployment-notes-shared-hosting--infinityfree)
 - [📁 Project Structure](#-project-structure)
 - [🔒 Security & Validation](#-security--validation)
 
@@ -107,6 +109,29 @@ A modern, role-based **University File & Academic Management System** built with
    php artisan serve
    ```
    Visit `http://127.0.0.1:8000/login` in your browser.
+
+---
+
+## 🗄️ Database Models Overview
+
+| Model | Purpose |
+| :--- | :--- |
+| `User` | Stores Super Admin, Admin, Teacher, and Student accounts with role, department, semester, and contact info |
+| `Department` | Academic departments with unique short codes |
+| `Semester` | Academic terms/semesters linked to departments |
+| `Category` & `Subcategory` | Two-level classification for courses and materials |
+| `Course` | Courses assigned to teachers, semesters, departments, and classifications |
+| `CourseFolder` & `CourseMaterial` | Nested folder hierarchy and uploaded lecture/resource files |
+| `Announcement` | Notices, assignment deadlines, and exam schedules with optional attachments |
+| `Setting` & `ActivityLog` | Dynamic system branding/SEO settings and admin audit logs |
+
+---
+
+## 🚀 Deployment Notes (Shared Hosting / InfinityFree)
+
+- Ensure `storage/framework/views`, `storage/framework/sessions`, and `storage/framework/cache/data` directories exist and are writable.
+- If using SQLite in production, ensure `database/database.sqlite` exists before running migrations.
+- After uploading updated views or routes, clear caches via `php artisan optimize:clear` or the **Clear Cache** button in the Admin sidebar.
 
 ---
 
